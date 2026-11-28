@@ -1,20 +1,22 @@
 ---
-title: "InMemoryLocalizationRegistryBuilder"
+title: "InMemoryLocalizationRegistryBuilder class"
+description: "API reference for the InMemoryLocalizationRegistryBuilder class of Bogoware.Localization: Fluent builder for InMemoryLocalizationRegistry. Uses…"
 sidebar:
+  label: "InMemoryLocalizationRegistryBuilder"
   order: 99
 ---
 
 
 Namespace: Bogoware.Localization
 
-Fluent builder for [InMemoryLocalizationRegistry](./bogoware.localization.inmemorylocalizationregistry).
+Fluent builder for [InMemoryLocalizationRegistry](/Localization/api/bogowarelocalizationinmemorylocalizationregistry/).
  Uses `typeof(T).FullName` as the FQDN key for each registered template.
 
 ```csharp
 public class InMemoryLocalizationRegistryBuilder
 ```
 
-Inheritance [Object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → [InMemoryLocalizationRegistryBuilder](./bogoware.localization.inmemorylocalizationregistrybuilder)<br>
+Inheritance [Object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → [InMemoryLocalizationRegistryBuilder](/Localization/api/bogowarelocalizationinmemorylocalizationregistrybuilder/)<br>
 Attributes [NullableContextAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.runtime.compilerservices.nullablecontextattribute), [NullableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.runtime.compilerservices.nullableattribute)
 
 ## Constructors
@@ -47,12 +49,12 @@ A format string with `{PropertyName}` placeholders that match public properties 
 
 #### Returns
 
-[InMemoryLocalizationRegistryBuilder](./bogoware.localization.inmemorylocalizationregistrybuilder)<br>
+[InMemoryLocalizationRegistryBuilder](/Localization/api/bogowarelocalizationinmemorylocalizationregistrybuilder/)<br>
 This builder instance for fluent chaining.
 
 ### **Build()**
 
-Builds the [InMemoryLocalizationRegistry](./bogoware.localization.inmemorylocalizationregistry) with all registered templates.
+Builds the [InMemoryLocalizationRegistry](/Localization/api/bogowarelocalizationinmemorylocalizationregistry/) with all registered templates.
 
 ```csharp
 public InMemoryLocalizationRegistry Build()
@@ -60,5 +62,5 @@ public InMemoryLocalizationRegistry Build()
 
 #### Returns
 
-[InMemoryLocalizationRegistry](./bogoware.localization.inmemorylocalizationregistry)<br>
-A new [InMemoryLocalizationRegistry](./bogoware.localization.inmemorylocalizationregistry) containing all registered templates.
+[InMemoryLocalizationRegistry](/Localization/api/bogowarelocalizationinmemorylocalizationregistry/)<br>
+A new [InMemoryLocalizationRegistry](/Localization/api/bogowarelocalizationinmemorylocalizationregistry/) containing all registered templates.

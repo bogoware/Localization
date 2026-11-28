@@ -1,6 +1,8 @@
 ---
-title: "ILocalizationRegistry"
+title: "ILocalizationRegistry interface API reference"
+description: "API reference for the ILocalizationRegistry interface of Bogoware.Localization: Represents a contract for managing culture-specific message templates…"
 sidebar:
+  label: "ILocalizationRegistry"
   order: 99
 ---
 
