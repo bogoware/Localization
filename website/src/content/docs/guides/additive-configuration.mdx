@@ -15,7 +15,7 @@ This lets libraries ship their own default templates while still allowing the ho
 
 ## How It Works
 
-```
+```text
 Call 1 -> delegate A --+
 Call 2 -> delegate B --+--> single JsonLocalizationRegistryBuilder --> ILocalizationRegistry
 Call 3 -> delegate C --+
@@ -134,7 +134,7 @@ builder.AddFromLoadedAssemblies(["MyApp."], "notification-messages");
 
 When a template key is overridden, the library emits a **Warning**-level log entry:
 
-```
+```text
 warn: Bogoware.Localization.JsonLocalizationRegistryBuilder
       Template override: key 'Acme.Orders.OrderNotFound' for culture '' replaced (source: assembly:MyApp:error-messages.json)
 ```

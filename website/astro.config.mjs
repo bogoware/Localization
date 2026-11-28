@@ -1,57 +1,43 @@
-import { defineConfig } from 'astro/config';
-import starlight from '@astrojs/starlight';
-import bogowareTheme from '@bogoware/starlight-theme';
+// The Localization docs site on the MrBogomips site harness. The URL, base path, languages, mark and
+// inks come from the site's entry ("localization") in the governed-site registry of @mrbogomips/seo;
+// the site adds its value proposition (the landing pages' title), title, sidebar, styles and links.
+import { defineSiteConfig } from '@mrbogomips/theme';
 
-export default defineConfig({
-  site: 'https://bogoware.github.io',
-  base: '/Localization/',
-  integrations: [
-    starlight({
-      title: 'Bogoware.Localization',
-      tagline: 'Lightweight, FQDN-keyed localization for .NET',
-      logo: {
-        src: './src/assets/logo-favicon.svg',
-        replacesTitle: false,
+export default defineSiteConfig('localization', {
+  valueProposition: {
+    en: 'FQDN-keyed localization for .NET',
+    it: 'Localizzazione per .NET con chiavi FQDN',
+  },
+  starlight: {
+    title: 'Localization',
+    customCss: ['./src/styles/tables.css'],
+    social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/bogoware/Localization' }],
+    editLink: {
+      baseUrl: 'https://github.com/bogoware/Localization/edit/rel/prod/website/',
+    },
+    sidebar: [
+      { label: 'Introduction', translations: { it: 'Introduzione' }, slug: '' },
+      { label: 'Changelog', translations: { it: 'Changelog (in inglese)' }, slug: 'changelog' },
+      {
+        label: 'Getting Started',
+        translations: { it: 'Per iniziare' },
+        items: [{ autogenerate: { directory: 'getting-started' } }],
       },
-      plugins: [
-        bogowareTheme({
-          mode: 'architect',
-          logoVariant: 'simplified',
-          fieldLines: true,
-          seo: {
-            siteName: 'Bogoware.Localization',
-            defaultDescription: 'Lightweight, FQDN-keyed localization for .NET',
-            structuredData: { type: 'SoftwareSourceCode', author: 'Bogoware' },
-          },
-          analytics: { googleAnalyticsId: 'G-G2ZJF2ZYY3' },
-        }),
-      ],
-      social: {
-        github: 'https://github.com/bogoware/Localization',
+      {
+        label: 'Concepts',
+        translations: { it: 'Concetti (in inglese)' },
+        items: [{ autogenerate: { directory: 'concepts' } }],
       },
-      editLink: {
-        baseUrl: 'https://github.com/bogoware/Localization/tree/rel/prod/website/',
+      {
+        label: 'Guides',
+        translations: { it: 'Guide (in inglese)' },
+        items: [{ autogenerate: { directory: 'guides' } }],
       },
-      sidebar: [
-        { label: 'Introduction', slug: '' },
-        { label: 'Changelog', slug: 'changelog' },
-        {
-          label: 'Getting Started',
-          autogenerate: { directory: 'getting-started' },
-        },
-        {
-          label: 'Concepts',
-          autogenerate: { directory: 'concepts' },
-        },
-        {
-          label: 'Guides',
-          autogenerate: { directory: 'guides' },
-        },
-        {
-          label: 'API Reference',
-          autogenerate: { directory: 'api' },
-        },
-      ],
-    }),
-  ],
+      {
+        label: 'API Reference',
+        translations: { it: 'Riferimento API (in inglese)' },
+        items: [{ autogenerate: { directory: 'api' } }],
+      },
+    ],
+  },
 });

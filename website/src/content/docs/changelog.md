@@ -1,7 +1,8 @@
 ---
-title: Changelog
-description: Release history and notable changes for Bogoware.Localization
+title: Changelog of Bogoware.Localization
+description: "All notable changes to Bogoware.Localization, following Keep a Changelog and Semantic Versioning."
 sidebar:
+  label: Changelog
   order: 2
 ---
 

@@ -1,6 +1,8 @@
 ---
-title: "ILocalizationProvider<T>"
+title: "ILocalizationProvider<T> API reference"
+description: "API reference for the ILocalizationProvider<T> interface of Bogoware.Localization: External DI provider that can localize instances of . No constraint on T —…"
 sidebar:
+  label: "ILocalizationProvider<T>"
   order: 99
 ---
 
@@ -14,7 +16,7 @@ External DI provider that can localize instances of .
 public interface ILocalizationProvider<T>
 ```
 
-#### Type Parameters
+## Type Parameters
 
 `T`<br>
 The type this provider can localize.
@@ -24,7 +26,7 @@ Attributes [NullableContextAttribute](https://docs.microsoft.com/en-us/dotnet/ap
 **Remarks:**
 
 Register implementations in the DI container to provide localization for types that
- do not (or cannot) implement [ILocalizationProvider](./bogoware.localization.ilocalizationprovider) themselves.
+ do not (or cannot) implement [ILocalizationProvider](/Localization/api/bogowarelocalizationilocalizationprovider/) themselves.
  This is the second step in the resolution chain, after self-providers and before
  registry template lookup.
 

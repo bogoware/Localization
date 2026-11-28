@@ -1,7 +1,8 @@
 ---
-title: JSON Templates
+title: JSON Template Files
 description: Create, organize, and load JSON template files for type-safe localization
 sidebar:
+  label: JSON Templates
   order: 1
 ---
 
@@ -44,7 +45,7 @@ public class TransferError(string from, string to, decimal amount) : ILocalizabl
 
 The library uses `Type.FullName` as the template key. For **generic types**, .NET produces verbose, assembly-qualified names that include backtick notation and full type argument details:
 
-```
+```text
 MyApp.GenericResult`1[[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]
 ```
 
@@ -67,7 +68,7 @@ For JSON-based localization, generic types require the exact `Type.FullName` str
 - **Implement `ILocalizationProvider` on the type itself** (self-provider) for full control over localization
 - **Register an `ILocalizationProvider<T>` via DI** for external formatting logic
 
-See the [Custom Providers guide](./custom-providers) for implementation details on both provider approaches
+See the [Custom Providers guide](/Localization/guides/custom-providers/) for implementation details on both provider approaches
 
 <Aside type="tip" title="Discovering generic type keys">
 If you must use a generic type key in JSON, you can discover the exact key at runtime via `typeof(MyType<MyArg>).FullName` and copy it into your template file.
@@ -266,7 +267,7 @@ builder.AddFromAssemblyTree(typeof(Program).Assembly);
 builder.AddFromAssemblyTree(typeof(Program).Assembly, "notification-messages");
 ```
 
-See [Additive Configuration](./additive-configuration) for layering semantics.
+See [Additive Configuration](/Localization/guides/additive-configuration/) for layering semantics.
 
 ### AddFromFile
 
@@ -323,7 +324,7 @@ Or the shorthand overload for assembly-only setups:
 builder.Services.AddBogowareLocalization(typeof(Program).Assembly);
 ```
 
-See the [ASP.NET Core Integration guide](./aspnetcore-integration) for full details on middleware configuration.
+See the [ASP.NET Core Integration guide](/Localization/guides/aspnetcore-integration/) for full details on middleware configuration.
 
 ### Builder Chaining
 

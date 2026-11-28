@@ -1,7 +1,8 @@
 ---
-title: Provider Chain
+title: The Provider Resolution Chain
 description: How the localization formatter resolves strings through a four-step provider chain
 sidebar:
+  label: Provider Chain
   order: 3
 ---
 
@@ -66,7 +67,7 @@ The standard approach. Templates are loaded from JSON files into the `ILocalizat
 
 When no other provider returns a result, the formatter produces a diagnostic string:
 
-```
+```text
 OrderError(OrderId=12345, Reason=Payment declined)
 ```
 
@@ -74,7 +75,7 @@ This ensures that the formatter always returns a meaningful string, even without
 
 ## Recursive Resolution
 
-When a template placeholder or fallback property resolves to an `ILocalizable` value, the entire chain is applied recursively. The culture is propagated through all nesting levels. See the [Nested Localization guide](../guides/nested-localization) for details and examples.
+When a template placeholder or fallback property resolves to an `ILocalizable` value, the entire chain is applied recursively. The culture is propagated through all nesting levels. See the [Nested Localization guide](/Localization/guides/nested-localization/) for details and examples.
 
 ## Related
 

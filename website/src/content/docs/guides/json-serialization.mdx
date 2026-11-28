@@ -177,13 +177,13 @@ var app = builder.Build();
 app.UseBogowareLocalization();
 ```
 
-See the [ASP.NET Core Integration](./aspnetcore-integration) guide for full configuration options, culture resolution, ProblemDetails support, and coexistence with framework localization.
+See the [ASP.NET Core Integration](/Localization/guides/aspnetcore-integration/) guide for full configuration options, culture resolution, ProblemDetails support, and coexistence with framework localization.
 
 ## Important Notes
 
 - Serialization is **write-only** — deserializing a localized JSON back into the original DTO will throw `NotSupportedException`, since the localized string cannot be reversed into a typed object.
 - Null `ILocalizable` properties serialize as JSON `null`.
-- See [localizable types](../concepts/localizable-types) for how to define types that participate in localization, and the [provider chain](../concepts/provider-chain) for the full resolution order.
+- See [localizable types](/Localization/concepts/localizable-types/) for how to define types that participate in localization, and the [provider chain](/Localization/concepts/provider-chain/) for the full resolution order.
 
 ## Related
 

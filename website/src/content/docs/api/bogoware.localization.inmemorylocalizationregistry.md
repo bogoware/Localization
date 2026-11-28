@@ -1,6 +1,8 @@
 ---
-title: "InMemoryLocalizationRegistry"
+title: "InMemoryLocalizationRegistry API reference"
+description: "API reference for the InMemoryLocalizationRegistry class of Bogoware.Localization: A simple in-memory registry backed by a flat dictionary (FQDN → format…"
 sidebar:
+  label: "InMemoryLocalizationRegistry"
   order: 99
 ---
 
@@ -15,8 +17,8 @@ A simple in-memory registry backed by a flat dictionary (FQDN → format pattern
 public class InMemoryLocalizationRegistry : ILocalizationRegistry
 ```
 
-Inheritance [Object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → [InMemoryLocalizationRegistry](./bogoware.localization.inmemorylocalizationregistry)<br>
-Implements [ILocalizationRegistry](./bogoware.localization.ilocalizationregistry)<br>
+Inheritance [Object](https://docs.microsoft.com/en-us/dotnet/api/system.object) → [InMemoryLocalizationRegistry](/Localization/api/bogowarelocalizationinmemorylocalizationregistry/)<br>
+Implements [ILocalizationRegistry](/Localization/api/bogowarelocalizationilocalizationregistry/)<br>
 Attributes [NullableContextAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.runtime.compilerservices.nullablecontextattribute), [NullableAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.runtime.compilerservices.nullableattribute)
 
 ## Methods

@@ -11,7 +11,7 @@ The `Bogoware.Localization.AspNetCore` package wires localization into the ASP.N
 
 ## Architecture
 
-```
+```text
 Request -> [UseRequestLocalization] -> [Endpoint] -> [JsonSerializer with culture:null] -> Response
                 |                                           |
     Sets CurrentUICulture from                  Reads CurrentUICulture at
@@ -74,7 +74,7 @@ dotnet add package Bogoware.Localization.AspNetCore
 
 | Property | Type | Default | Description |
 |----------|------|---------|-------------|
-| `SerializationMode` | `LocalizationSerializationMode` | `Auto` | Controls which properties get localized (see [JSON Serialization](./json-serialization#serialization-modes)) |
+| `SerializationMode` | `LocalizationSerializationMode` | `Auto` | Controls which properties get localized (see [JSON Serialization](/Localization/guides/json-serialization/#serialization-modes)) |
 | `DefaultCulture` | `CultureInfo` | `InvariantCulture` | Fallback culture when no culture is determined from the request |
 | `SupportedCultures` | `List<CultureInfo>` | `[]` | Cultures the application supports. Used to configure `RequestLocalizationOptions` |
 | `LocalizeProblemDetails` | `bool` | `true` | Localize `ILocalizable` values in `ProblemDetails.Extensions` |
@@ -125,7 +125,7 @@ builder.Services.AddBogowareLocalization(
     });
 ```
 
-See [JSON Templates](./json-templates) for the template file format.
+See [JSON Templates](/Localization/guides/json-templates/) for the template file format.
 
 ## Culture Resolution
 

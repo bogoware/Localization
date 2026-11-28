@@ -1,6 +1,8 @@
 ---
-title: "ILocalizable"
+title: "ILocalizable interface API reference"
+description: "API reference for the ILocalizable interface of Bogoware.Localization: Marker interface — opt-in for localization. Any type implementing this interface can be…"
 sidebar:
+  label: "ILocalizable"
   order: 99
 ---
 
@@ -8,7 +10,7 @@ sidebar:
 Namespace: Bogoware.Localization
 
 Marker interface — opt-in for localization.
- Any type implementing this interface can be formatted by [ILocalizationFormatter](./bogoware.localization.ilocalizationformatter).
+ Any type implementing this interface can be formatted by [ILocalizationFormatter](/Localization/api/bogowarelocalizationilocalizationformatter/).
 
 ```csharp
 public interface ILocalizable
@@ -17,8 +19,8 @@ public interface ILocalizable
 **Remarks:**
 
 Implement this interface on types that should participate in the localization pipeline.
- By itself, [ILocalizable](./bogoware.localization.ilocalizable) carries no members — it simply marks a type as eligible
- for the [ILocalizationFormatter](./bogoware.localization.ilocalizationformatter) resolution chain.
+ By itself, [ILocalizable](/Localization/api/bogowarelocalizationilocalizable/) carries no members — it simply marks a type as eligible
+ for the [ILocalizationFormatter](/Localization/api/bogowarelocalizationilocalizationformatter/) resolution chain.
 
-For self-localizing types, also implement [ILocalizationProvider](./bogoware.localization.ilocalizationprovider).
- For external localization via dependency injection, register an [ILocalizationProvider&lt;T&gt;](./bogoware.localization.ilocalizationprovider-1).
+For self-localizing types, also implement [ILocalizationProvider](/Localization/api/bogowarelocalizationilocalizationprovider/).
+ For external localization via dependency injection, register an [ILocalizationProvider&lt;T&gt;](/Localization/api/bogowarelocalizationilocalizationprovider-1/).

@@ -22,8 +22,8 @@ Localization/
 ├── tests/Bogoware.Localization.Tests/      # Core xUnit unit tests
 ├── tests/Bogoware.Localization.AspNetCore.Tests/ # Integration tests (WebApplicationFactory)
 ├── samples/Bogoware.Localization.Sample.Api/     # Sample Minimal API (also integration test host)
-├── website/                                # Astro/Starlight documentation site
-├── scripts/                                # generate-api-docs.sh, sync-readme.js
+├── website/                                # Docs site: Astro 7 + Starlight 0.43 on the MrBogomips site harness
+├── scripts/                                # generate-api-docs.sh, prepare-api-docs.js, sync-readme.js
 ├── .github/workflows/                      # build.yml, publish.yml, docs.yml
 ├── Directory.Build.props                   # Multi-target, nullable, implicit usings, XML docs
 └── Directory.Packages.props                # Central package management (all versions here)
@@ -69,11 +69,15 @@ Localization/
 - Feature branches: `feat/*`, `fix/*`, `refactor/*`
 - **`build.yml`**: CI on push/PR to `rel/*` — restore → build → test (both TFMs)
 - **`publish.yml`**: On `v*` tag or GitHub Release — build → test → pack → Meziantou validate → NuGet push (pwsh shell, version from git tag)
-- **`docs.yml`**: On `rel/prod` push, release, or manual — .NET build → xmldoc2md (net8.0 DLL only) → changelog sync → Astro/Starlight build → GitHub Pages deploy
-- Docs site: `https://bogoware.github.io/Localization/` — uses `@bogoware/starlight-theme` (architect mode)
-- Docs build: `cd website && pnpm install && pnpm build`
-- API docs auto-generated to `website/src/content/docs/api/`
-- Starlight frontmatter uses `sidebar: { order: N }` (not Docusaurus `sidebar_position`)
+- **`docs.yml`**: On `rel/prod` push, release, or manual — .NET 8 + 10, Node 24 + pnpm 11 → `dotnet tool restore` → `scripts/generate-api-docs.sh` → changelog sync → `pnpm install --frozen-lockfile` → build (with the harness's static checks) → browser checks → GitHub Pages deploy
+- Docs site: `https://bogoware.github.io/Localization/` — `defineSiteConfig("localization", …)` from `@mrbogomips/theme`; the URL, base path, languages, mark and inks come from the `localization` entry of the harness's site registry (in `@mrbogomips/seo`)
+- Harness packages (`@mrbogomips/theme`, `@mrbogomips/seo` and their dependencies) are private: they are installed from the tarballs committed in `website/.local-packages/`, never from GitHub Packages; `website/pnpm-workspace.yaml` says how to update them
+- Docs build: `cd website && pnpm install && pnpm build` (`astro build --force`; the build fails on any static check problem). Then `pnpm check:browser` (needs `pnpm exec playwright install chromium` once) and `pnpm check:previews`
+- Bilingual: English at the root, Italian under `/it/` (landing and installation translated; the other Italian routes are fallbacks with a notice). No redirect per language
+- Page titles: 15–45 characters, since the site renders them as `<title> · Localization` and the checks want 30–60 (landing pages: `Localization — <valueProposition>` from `astro.config.mjs`); keep the short name in `sidebar.label`. Descriptions: 70–160 characters
+- Internal links: root-relative with a trailing slash (`/Localization/guides/json-templates/`); code blocks always name a language (`text` for plain text)
+- API docs: `scripts/generate-api-docs.sh` publishes the net8.0 build (xmldoc2md runs on .NET 8 and needs the `Microsoft.Extensions.*` assemblies), regenerates `website/src/content/docs/api/` from scratch and fails if a type cannot be documented; `scripts/prepare-api-docs.js` then sets titles, descriptions, links and headings. API URLs drop the file name's dots (`/Localization/api/bogowarelocalizationilocalizable/`)
+- After a change to the public API, run `scripts/generate-api-docs.sh` and commit the pages: every page needs a git date, so a page that exists only in CI fails the build
 - Docs must build cleanly on every `rel/prod` push — broken docs block the site
 
 ## Post-Task Review

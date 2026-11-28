@@ -1,12 +1,10 @@
 ---
 title: Bogoware.Localization
-description: Lightweight, FQDN-keyed localization for .NET
+description: Type-safe localization for .NET where each message is a class, keyed by its full type name, with culture fallback, DI and ASP.NET Core support.
 template: splash
 hero:
-  title: Bogoware.Localization
+  title: Bogoware.<wbr>Localization
   tagline: Type-safe localization where each message is a class
-  image:
-    html: <img src="/Localization/hero-logo.svg" alt="Bogoware logo" style="width:280px;height:280px;filter:drop-shadow(0 0 40px rgba(99,102,241,0.4)) drop-shadow(0 0 80px rgba(139,92,246,0.2));" />
   actions:
     - text: Get Started
       link: /Localization/getting-started/installation/
@@ -18,18 +16,13 @@ hero:
 
 import { Card, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
 
-<p class="sl-text-lg" style="text-align:center;max-width:640px;margin:0 auto 0.5rem;">
+<div class="sl-text-lg" style="text-align:center;max-width:640px;margin:0 auto 0.5rem;">
 Define a class, and you've defined a message. The type name is the key, the properties are the placeholders — rename either and the compiler catches it.
-</p>
+</div>
 
-<p style="text-align:center;margin-bottom:2rem;">
-<span style="display:inline-flex;gap:0.5rem;flex-wrap:wrap;justify-content:center;">
-<a href="https://www.nuget.org/packages/Bogoware.Localization"><img src="https://img.shields.io/nuget/v/Bogoware.Localization?style=flat-square&color=6366f1&label=NuGet" alt="NuGet" /></a>
-<a href="https://www.nuget.org/packages/Bogoware.Localization"><img src="https://img.shields.io/nuget/dt/Bogoware.Localization?style=flat-square&color=8b5cf6&label=Downloads" alt="Downloads" /></a>
-<img src="https://img.shields.io/badge/.NET_8_%7C_10-512BD4?style=flat-square&logo=dotnet&logoColor=white" alt=".NET versions" />
-<a href="/Localization/changelog/"><img src="https://img.shields.io/badge/Changelog-94a3b8?style=flat-square" alt="Changelog" /></a>
-</span>
-</p>
+<div style="text-align:center;margin-bottom:2rem;">
+[NuGet package](https://www.nuget.org/packages/Bogoware.Localization) · .NET 8 and 10 · [Changelog](/Localization/changelog/)
+</div>
 
 ## Why?
 

@@ -1,6 +1,8 @@
 ---
-title: "ILocalizationProvider"
+title: "ILocalizationProvider interface API reference"
+description: "API reference for the ILocalizationProvider interface of Bogoware.Localization: Self-localizing types that can produce their own localized string…"
 sidebar:
+  label: "ILocalizationProvider"
   order: 99
 ---
 
@@ -13,13 +15,13 @@ Self-localizing types that can produce their own localized string representation
 public interface ILocalizationProvider : ILocalizable
 ```
 
-Implements [ILocalizable](./bogoware.localization.ilocalizable)
+Implements [ILocalizable](/Localization/api/bogowarelocalizationilocalizable/)
 
 **Remarks:**
 
-This is the highest-priority step in the [ILocalizationFormatter](./bogoware.localization.ilocalizationformatter) resolution chain.
- When a type implements both [ILocalizable](./bogoware.localization.ilocalizable) and [ILocalizationProvider](./bogoware.localization.ilocalizationprovider),
- the formatter calls [ILocalizationProvider.Localize(CultureInfo)](./bogoware.localization.ilocalizationprovider#localizecultureinfo) directly, bypassing DI providers, registry templates,
+This is the highest-priority step in the [ILocalizationFormatter](/Localization/api/bogowarelocalizationilocalizationformatter/) resolution chain.
+ When a type implements both [ILocalizable](/Localization/api/bogowarelocalizationilocalizable/) and [ILocalizationProvider](/Localization/api/bogowarelocalizationilocalizationprovider/),
+ the formatter calls [ILocalizationProvider.Localize(CultureInfo)](/Localization/api/bogowarelocalizationilocalizationprovider/#localizecultureinfo) directly, bypassing DI providers, registry templates,
  and fallback formatting entirely.
 
 ## Methods

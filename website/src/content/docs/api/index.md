@@ -1,30 +1,50 @@
 ---
-title: "API Reference"
+title: "Bogoware.Localization API reference"
+description: "Reference of every public type of Bogoware.Localization: formatter, providers, registries, serialization attributes and exceptions, from the XML docs."
 sidebar:
+  label: "API Reference"
   order: 1
 ---
 
 
 ## Bogoware.Localization
 
-[ILocalizable](./bogoware.localization.ilocalizable)
+[ILocalizable](/Localization/api/bogowarelocalizationilocalizable/)
 
-[ILocalizationFormatter](./bogoware.localization.ilocalizationformatter)
+[ILocalizationFormatter](/Localization/api/bogowarelocalizationilocalizationformatter/)
 
-[ILocalizationProvider](./bogoware.localization.ilocalizationprovider)
+[ILocalizationProvider](/Localization/api/bogowarelocalizationilocalizationprovider/)
 
-[ILocalizationProvider&lt;T&gt;](./bogoware.localization.ilocalizationprovider-1)
+[ILocalizationProvider&lt;T&gt;](/Localization/api/bogowarelocalizationilocalizationprovider-1/)
 
-[ILocalizationRegistry](./bogoware.localization.ilocalizationregistry)
+[ILocalizationRegistry](/Localization/api/bogowarelocalizationilocalizationregistry/)
 
-[InMemoryLocalizationRegistry](./bogoware.localization.inmemorylocalizationregistry)
+[InMemoryLocalizationRegistry](/Localization/api/bogowarelocalizationinmemorylocalizationregistry/)
 
-[InMemoryLocalizationRegistryBuilder](./bogoware.localization.inmemorylocalizationregistrybuilder)
+[InMemoryLocalizationRegistryBuilder](/Localization/api/bogowarelocalizationinmemorylocalizationregistrybuilder/)
 
-[JsonLocalizationRegistry](./bogoware.localization.jsonlocalizationregistry)
+[JsonLocalizationRegistry](/Localization/api/bogowarelocalizationjsonlocalizationregistry/)
 
-[JsonLocalizationRegistryBuilder](./bogoware.localization.jsonlocalizationregistrybuilder)
+[JsonLocalizationRegistryBuilder](/Localization/api/bogowarelocalizationjsonlocalizationregistrybuilder/)
 
-[LocalizationFormatter](./bogoware.localization.localizationformatter)
+[LocalizationConfigurationException](/Localization/api/bogowarelocalizationlocalizationconfigurationexception/)
 
-[LocalizationServiceCollectionExtensions](./bogoware.localization.localizationservicecollectionextensions)
+[LocalizationException](/Localization/api/bogowarelocalizationlocalizationexception/)
+
+[LocalizationFormatter](/Localization/api/bogowarelocalizationlocalizationformatter/)
+
+[LocalizationFormattingException](/Localization/api/bogowarelocalizationlocalizationformattingexception/)
+
+[LocalizationServiceCollectionExtensions](/Localization/api/bogowarelocalizationlocalizationservicecollectionextensions/)
+
+## Bogoware.Localization.Serialization
+
+[DoNotLocalizeAttribute](/Localization/api/bogowarelocalizationserializationdonotlocalizeattribute/)
+
+[LocalizableJsonOptionsExtensions](/Localization/api/bogowarelocalizationserializationlocalizablejsonoptionsextensions/)
+
+[LocalizationSerializationException](/Localization/api/bogowarelocalizationserializationlocalizationserializationexception/)
+
+[LocalizationSerializationMode](/Localization/api/bogowarelocalizationserializationlocalizationserializationmode/)
+
+[LocalizeAttribute](/Localization/api/bogowarelocalizationserializationlocalizeattribute/)
