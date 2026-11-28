@@ -1,7 +1,8 @@
-/* Long identifiers in table cells (LocalizationSerializationMode, ILocalizationProvider<T>) may break,
-   so a table fits a 320 px screen instead of becoming a scrolling region that the keyboard cannot
-   reach. The first column, which names the row (an option or a type), keeps its words whole. */
-.sl-markdown-content :is(td, th):not(:first-child),
-.sl-markdown-content :is(td, th):not(:first-child) code {
+/* Long identifiers in table cells (JsonLocalizationRegistry, LocalizationSerializationMode) may
+   break, so a table fits a 320 px screen instead of becoming a scrolling region that the keyboard
+   cannot reach. Unlike Monads, the first column breaks too: here it names types and options as
+   long as the other cells. */
+.sl-markdown-content :is(td, th),
+.sl-markdown-content :is(td, th) code {
   overflow-wrap: anywhere;
 }

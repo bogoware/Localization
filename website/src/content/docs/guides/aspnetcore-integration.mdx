@@ -11,7 +11,7 @@ The `Bogoware.Localization.AspNetCore` package wires localization into the ASP.N
 
 ## Architecture
 
-```
+```text
 Request -> [UseRequestLocalization] -> [Endpoint] -> [JsonSerializer with culture:null] -> Response
                 |                                           |
     Sets CurrentUICulture from                  Reads CurrentUICulture at
