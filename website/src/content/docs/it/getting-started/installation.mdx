@@ -1,0 +1,95 @@
+---
+title: Installare Bogoware.Localization
+description: Installa Bogoware.Localization da NuGet e configuralo nei tuoi progetti .NET 8 o .NET 10, con i template JSON e la dependency injection.
+sidebar:
+  label: Installazione
+  order: 1
+---
+
+import { Tabs, TabItem, Steps, LinkCard } from '@astrojs/starlight/components';
+
+## Requisiti
+
+- .NET 8.0 o .NET 10.0
+
+## Il pacchetto NuGet
+
+<Tabs>
+  <TabItem label=".NET CLI">
+    ```bash
+    dotnet add package Bogoware.Localization
+    ```
+  </TabItem>
+  <TabItem label="Package Manager">
+    ```powershell
+    Install-Package Bogoware.Localization
+    ```
+  </TabItem>
+</Tabs>
+
+## Dipendenze
+
+Bogoware.Localization ha poche dipendenze:
+
+- `Microsoft.Extensions.DependencyInjection.Abstractions`, per l'integrazione con la DI
+- `Microsoft.Extensions.Logging.Abstractions`, per il logging facoltativo
+
+## Configurazione di base
+
+<Steps>
+
+1. **Crea i tipi localizzabili**
+
+   Definisci i tipi che implementano l'interfaccia marcatore `ILocalizable`:
+
+   ```csharp
+   using Bogoware.Localization;
+
+   public class ValidationError(string fieldName, string message) : ILocalizable
+   {
+       public string FieldName { get; } = fieldName;
+       public string Message { get; } = message;
+   }
+   ```
+
+2. **Aggiungi i file dei template JSON**
+
+   Crea i file JSON con i template localizzati e includili come risorse incorporate:
+
+   ```json
+   {
+     "MyApp.Errors.ValidationError": "Field '{FieldName}': {Message}"
+   }
+   ```
+
+3. **Registra i servizi nella DI**
+
+   ```csharp
+   services.AddLocalization(typeof(ValidationError).Assembly);
+   ```
+
+   La chiamata registra:
+   - `ILocalizationRegistry`, caricato dalle risorse JSON incorporate nell'assembly indicato
+   - `ILocalizationFormatter`, il servizio principale di formattazione
+
+4. **Usa il formatter**
+
+   ```csharp
+   public class MyService(ILocalizationFormatter formatter)
+   {
+       public string GetMessage(ILocalizable localizable)
+       {
+           return formatter.Format(localizable);
+       }
+   }
+   ```
+
+</Steps>
+
+## Per continuare
+
+Queste pagine sono in inglese.
+
+<LinkCard title="Tipi localizzabili" description="Come definire i tipi che partecipano alla localizzazione" href="/Localization/it/concepts/localizable-types/" />
+<LinkCard title="Template JSON" description="Creare, organizzare e caricare i file dei template JSON" href="/Localization/it/guides/json-templates/" />
+<LinkCard title="La catena di risoluzione" description="L'ordine completo della risoluzione" href="/Localization/it/concepts/provider-chain/" />

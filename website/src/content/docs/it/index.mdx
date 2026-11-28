@@ -1,0 +1,129 @@
+---
+title: Bogoware.Localization
+description: Localizzazione tipizzata per .NET in cui ogni messaggio è una classe, con il nome completo del tipo come chiave, fallback di cultura, DI e ASP.NET Core.
+template: splash
+hero:
+  title: Bogoware.Localization
+  tagline: La localizzazione tipizzata in cui ogni messaggio è una classe
+  actions:
+    - text: Inizia da qui
+      link: /Localization/it/getting-started/installation/
+      icon: right-arrow
+    - text: Il pacchetto su NuGet
+      link: https://www.nuget.org/packages/Bogoware.Localization
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<div class="sl-text-lg" style="text-align:center;max-width:640px;margin:0 auto 0.5rem;">
+Definisci una classe e hai definito un messaggio. Il nome del tipo è la chiave, le proprietà sono i segnaposto: se rinomini l'uno o le altre, se ne accorge il compilatore.
+</div>
+
+<div style="text-align:center;margin-bottom:2rem;">
+[Pacchetto NuGet](https://www.nuget.org/packages/Bogoware.Localization) · .NET 8 e 10 · [Changelog (in inglese)](/Localization/changelog/)
+</div>
+
+## Perché
+
+Le chiavi di localizzazione fatte di stringhe sono fragili. Si sceglie `"errors.required_field"` per convenzione, si fanno corrispondere i segnaposto `{0}` per posizione e si mantengono file di risorse separati, che a ogni refactoring si allontanano un po' di più dal codice.
+
+**Bogoware.Localization segue un'altra strada.** La chiave di ricerca è il nome completo del tipo, e le sue proprietà diventano i segnaposto del template. Se rinomini l'uno o le altre, se ne accorge il compilatore: nessuna convenzione da ricordare, nessun file di risorse da tenere allineato a mano. È un'idea consolidata, *i tipi come messaggi*, applicata alla localizzazione.
+
+Al resto pensa la libreria: il fallback di cultura su tre livelli, una catena di risoluzione dei provider in quattro passi, la formattazione ricorsiva dei valori annidati e l'integrazione con ASP.NET Core, compresa la localizzazione automatica delle risposte JSON e il supporto a ProblemDetails.
+
+## Caratteristiche principali
+
+<CardGrid>
+  <Card title="Un messaggio, una classe" icon="pencil">
+    Il nome del tipo è la chiave, le proprietà sono i segnaposto. Se rinomini l'uno o le altre, se ne accorge il compilatore.
+  </Card>
+  <Card title="Fallback di cultura" icon="translate">
+    La risoluzione procede su tre livelli: la cultura esatta, la cultura padre, infine la cultura invariante.
+  </Card>
+  <Card title="Catena di risoluzione dei provider" icon="list-format">
+    Self-provider, provider registrato nella DI, template del registro, infine il formato di ripiego: sempre in quest'ordine.
+  </Card>
+  <Card title="Localizzazione annidata" icon="random">
+    Le proprietà `ILocalizable` vengono formattate ricorsivamente attraverso l'intera catena di risoluzione.
+  </Card>
+  <Card title="Template JSON" icon="document">
+    I template si caricano da risorse incorporate, da file o da stringhe JSON. JSONC è supportato.
+  </Card>
+  <Card title="Serializzazione JSON" icon="setting">
+    Le proprietà vengono localizzate in automatico durante la serializzazione con System.Text.Json.
+  </Card>
+  <Card title="Integrazione con la DI" icon="puzzle">
+    Metodi di estensione `AddLocalization()` con registrazione additiva e scansione degli assembly.
+  </Card>
+  <Card title="ASP.NET Core" icon="rocket">
+    La cultura risolta per ogni richiesta, la localizzazione delle risposte JSON e il supporto a ProblemDetails.
+  </Card>
+</CardGrid>
+
+## Primi passi
+
+<Steps>
+
+1. **Installa il pacchetto da NuGet**
+
+   ```shell
+   dotnet add package Bogoware.Localization
+   ```
+
+2. **Definisci un tipo localizzabile**
+
+   ```csharp
+   using Bogoware.Localization;
+
+   public class RequiredFieldError(string fieldName) : ILocalizable
+   {
+       public string FieldName { get; } = fieldName;
+   }
+   ```
+
+3. **Crea i template JSON** (come risorse incorporate)
+
+   ```json
+   // localized-messages.en-US.json
+   { "MyApp.Errors.RequiredFieldError": "'{FieldName}' is required" }
+
+   // localized-messages.it-IT.json
+   { "MyApp.Errors.RequiredFieldError": "'{FieldName}' è obbligatorio" }
+   ```
+
+4. **Registra e formatta**
+
+   ```csharp
+   services.AddLocalization(typeof(RequiredFieldError).Assembly);
+
+   var formatter = serviceProvider.GetRequiredService<ILocalizationFormatter>();
+   var message = formatter.Format(new RequiredFieldError("Email"));
+   // → "'Email' is required"     (en-US)
+   // → "'Email' è obbligatorio"  (it-IT)
+   ```
+
+</Steps>
+
+## La libreria in breve
+
+| Tipo | A che cosa serve | Operazioni principali |
+|------|------------------|-----------------------|
+| `ILocalizable` | Interfaccia marcatore dei tipi localizzabili | Si implementa su qualsiasi classe per renderla localizzabile |
+| `ILocalizationFormatter` | Formatta gli oggetti localizzabili in stringhe | `Format(ILocalizable)` con il supporto alle culture |
+| `ILocalizationRegistry` | Conserva e restituisce i template | `TryGetTemplate(type, culture)` con il fallback |
+| `ILocalizationProvider<T>` | Provider per tipo registrati nella DI | Si registrano con `AddLocalization()` |
+| `JsonLocalizationRegistry` | Registro dei template basato su JSON | Carica da risorse incorporate, file o stringhe |
+
+## Per continuare
+
+Le pagine che seguono, tranne l'installazione, sono in inglese.
+
+<CardGrid>
+  <LinkCard title="Installazione" description="Piattaforme supportate, configurazione del pacchetto e primi passi" href="/Localization/it/getting-started/installation/" />
+  <LinkCard title="Tipi localizzabili" description="Come definire i tipi che portano con sé la propria localizzazione" href="/Localization/it/concepts/localizable-types/" />
+  <LinkCard title="La catena di risoluzione" description="I quattro passi della risoluzione, nell'ordine" href="/Localization/it/concepts/provider-chain/" />
+  <LinkCard title="Template JSON" description="Sintassi dei template, supporto a JSONC e modi di organizzarli" href="/Localization/it/guides/json-templates/" />
+  <LinkCard title="Integrazione con ASP.NET Core" description="Cultura per richiesta, localizzazione JSON e ProblemDetails" href="/Localization/it/guides/aspnetcore-integration/" />
+  <LinkCard title="Riferimento API" description="La documentazione completa di tipi e metodi" href="/Localization/api/" />
+</CardGrid>
