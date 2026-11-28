@@ -5,13 +5,13 @@
  * checks. Run it after the generator; running it again on prepared pages changes nothing.
  *
  * For each page under website/src/content/docs/api/:
- * - front matter: a descriptive title (30 to 60 characters once the site adds " · Localization"; the
+ * - front matter: a descriptive title (at most 60 characters once the site adds " · Localization"; the
  *   longest of "<type> <kind> API reference", "<type> API reference" and "<type> <kind>" that fits),
  *   the type name as the sidebar label and a description taken from the type's summary;
  * - links between API pages point to the pages' URLs: root-relative, with a trailing slash, and with
  *   the dots of the file name dropped as Starlight does (bogoware.localization.ilocalizable.md is served at
  *   /Localization/api/bogowarelocalizationilocalizable/);
- * - the headings that come before the first section ("#### Type Parameters") become h2, so no
+ * - the headings before the first "##" section (such as "#### Type Parameters") become h2, so no
  *   heading level is skipped after the page title.
  */
 

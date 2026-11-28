@@ -1,6 +1,6 @@
 // The Localization docs site on the MrBogomips site harness. The URL, base path, languages, mark and
 // inks come from the site's entry ("localization") in the governed-site registry of @mrbogomips/seo;
-// the site adds its title, sidebar and edit link.
+// the site adds its value proposition (the landing pages' title), title, sidebar, styles and links.
 import { defineSiteConfig } from '@mrbogomips/theme';
 
 export default defineSiteConfig('localization', {

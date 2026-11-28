@@ -26,7 +26,7 @@ Definisci una classe e hai definito un messaggio. Il nome del tipo è la chiave,
 
 ## Perché
 
-Le chiavi di localizzazione fatte di stringhe sono fragili. Si sceglie `"errors.required_field"` per convenzione, si fanno corrispondere i segnaposto `{0}` per posizione e si mantengono file di risorse separati, che a ogni refactoring si allontanano un po' di più dal codice.
+Le chiavi di localizzazione basate su stringhe sono fragili. Si sceglie `"errors.required_field"` per convenzione, si fanno corrispondere i segnaposto `{0}` per posizione e si mantengono file di risorse separati, che a ogni refactoring si allontanano un po' di più dal codice.
 
 **Bogoware.Localization segue un'altra strada.** La chiave di ricerca è il nome completo del tipo, e le sue proprietà diventano i segnaposto del template. Se rinomini l'uno o le altre, se ne accorge il compilatore: nessuna convenzione da ricordare, nessun file di risorse da tenere allineato a mano. È un'idea consolidata, *i tipi come messaggi*, applicata alla localizzazione.
 
@@ -122,7 +122,7 @@ Le pagine che seguono, tranne l'installazione, sono in inglese.
 <CardGrid>
   <LinkCard title="Installazione" description="Piattaforme supportate, configurazione del pacchetto e primi passi" href="/Localization/it/getting-started/installation/" />
   <LinkCard title="Tipi localizzabili" description="Come definire i tipi che portano con sé la propria localizzazione" href="/Localization/it/concepts/localizable-types/" />
-  <LinkCard title="La catena di risoluzione" description="I quattro passi della risoluzione, nell'ordine" href="/Localization/it/concepts/provider-chain/" />
+  <LinkCard title="Catena di risoluzione dei provider" description="I quattro passi della risoluzione, nell'ordine" href="/Localization/it/concepts/provider-chain/" />
   <LinkCard title="Template JSON" description="Sintassi dei template, supporto a JSONC e modi di organizzarli" href="/Localization/it/guides/json-templates/" />
   <LinkCard title="Integrazione con ASP.NET Core" description="Cultura per richiesta, localizzazione JSON e ProblemDetails" href="/Localization/it/guides/aspnetcore-integration/" />
   <LinkCard title="Riferimento API" description="La documentazione completa di tipi e metodi" href="/Localization/api/" />
