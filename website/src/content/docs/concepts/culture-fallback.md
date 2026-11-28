@@ -15,7 +15,7 @@ For a request with culture `pt-BR` (Portuguese, Brazil):
 2. **Parent culture** — look for `pt`
 3. **Invariant culture** — look for the invariant (empty string) culture
 
-If no template is found at any level, the resolution continues to the next step in the [provider chain](./provider-chain).
+If no template is found at any level, the resolution continues to the next step in the [provider chain](/Localization/concepts/provider-chain/).
 
 ## Example
 

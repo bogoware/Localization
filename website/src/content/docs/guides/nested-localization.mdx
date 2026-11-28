@@ -49,7 +49,7 @@ The `{Detail}` placeholder is resolved by formatting the nested `InvalidCurrency
 
 ## How It Works
 
-When the formatter encounters a `{PropertyName}` placeholder whose value implements `ILocalizable`, it calls `Format()` recursively instead of `ToString()`. The full [resolution chain](../concepts/provider-chain) applies to each nested value:
+When the formatter encounters a `{PropertyName}` placeholder whose value implements `ILocalizable`, it calls `Format()` recursively instead of `ToString()`. The full [resolution chain](/Localization/concepts/provider-chain/) applies to each nested value:
 
 1. Self-provider (`ILocalizationProvider`)
 2. DI provider (`ILocalizationProvider<T>`)
