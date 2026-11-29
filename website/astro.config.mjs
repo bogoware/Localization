@@ -1,6 +1,6 @@
 // The Localization docs site on the MrBogomips site harness. The URL, base path, languages, mark and
 // inks come from the site's entry ("localization") in the governed-site registry of @mrbogomips/seo;
-// the site adds its value proposition (the landing pages' title), title, sidebar, styles and links.
+// the site adds its value proposition (the landing pages' title), title, sidebar and links.
 import { defineSiteConfig } from '@mrbogomips/theme';
 
 export default defineSiteConfig('localization', {
@@ -10,7 +10,6 @@ export default defineSiteConfig('localization', {
   },
   starlight: {
     title: 'Localization',
-    customCss: ['./src/styles/tables.css'],
     social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/bogoware/Localization' }],
     editLink: {
       baseUrl: 'https://github.com/bogoware/Localization/edit/rel/prod/website/',
