@@ -4,6 +4,7 @@
 import { defineSiteConfig } from '@mrbogomips/theme';
 
 export default defineSiteConfig('localization', {
+  zoomImages: true,
   valueProposition: {
     en: 'FQDN-keyed localization for .NET',
     it: 'Localizzazione per .NET con chiavi FQDN',
