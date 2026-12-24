@@ -74,7 +74,7 @@ Culture is propagated through the entire nesting chain. A single `Format(error, 
 
 ## Circular References
 
-A message that contains itself, directly or through other messages, throws a `LocalizationFormattingException`. The check compares instances: the same instance used twice in one message throws too, so give each property an instance of its own.
+A message that contains itself, directly or through other messages, throws a `LocalizationFormattingException`. The same instance in two properties of a message is not a cycle: it is formatted in both places.
 
 ## Related
 

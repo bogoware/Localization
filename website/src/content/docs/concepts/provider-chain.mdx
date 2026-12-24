@@ -82,7 +82,7 @@ When no other provider returns a result, the formatter produces a diagnostic str
 OrderError(OrderId=12345, Reason=Payment declined)
 ```
 
-The formatter therefore always returns a readable string, even without a template, and logs a warning with the full name of the type.
+The formatter therefore always returns a readable string, even without a template, and logs a warning with the full name of the type. It lists the properties that the type itself declares, without the inherited ones and without one named `Message`.
 
 ## Recursive Resolution
 

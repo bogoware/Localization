@@ -7,8 +7,8 @@ using Microsoft.Extensions.Options;
 namespace Bogoware.Localization.AspNetCore;
 
 /// <summary>
-/// Layer 2 response-buffering middleware that intercepts JSON responses
-/// and re-serializes them with localization applied.
+/// Layer 2 response-buffering middleware that parses the JSON responses and writes them again.
+/// The messages are already JSON by then: one written as an object stays an object.
 /// <para>
 /// Most applications do <strong>not</strong> need this middleware — the standard
 /// <c>IPostConfigureOptions&lt;JsonOptions&gt;</c> (Layer 1) handles localization

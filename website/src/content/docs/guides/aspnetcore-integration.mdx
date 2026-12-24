@@ -244,9 +244,10 @@ builder.Services.AddOpenTelemetry()
 
 | Operation Name | Tags |
 |---|---|
+| `bogoware.localization.culture_resolution` | `bogoware.localization.culture`, `bogoware.localization.culture_source` |
 | `bogoware.localization.response` | `bogoware.localization.path` |
 
-The activity is emitted by the response-buffering middleware, so it also needs `EnableResponseBuffering`.
+The first is emitted for each request: its source is the name of the culture provider that answered, or `default`. The second comes from the response-buffering middleware, so it also needs `EnableResponseBuffering`.
 
 ## Response Buffering (Advanced)
 

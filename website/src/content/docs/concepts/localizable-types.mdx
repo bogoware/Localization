@@ -21,7 +21,7 @@ public class InsufficientFundsError(decimal amount, decimal balance) : ILocaliza
 }
 ```
 
-The type's public properties are used as placeholders in localization templates, except a property named `Message`, which is left out. The template key is the type's `FullName` (namespace + class name).
+The type's public properties are used as placeholders in localization templates. The template key is the type's `FullName` (namespace + class name).
 
 ## Template Mapping
 
@@ -36,7 +36,7 @@ Given the type `MyApp.Errors.InsufficientFundsError`, the registry looks up the 
 
 **Output:** `"Cannot withdraw 150.00: balance is only 42.50"`
 
-Values are written with `ToString()`: numbers and dates follow `CultureInfo.CurrentCulture`, not the culture passed to the formatter.
+Values are written with `ToString()`: numbers and dates follow `CultureInfo.CurrentCulture`, not the culture passed to the formatter. A value that looks like a placeholder is written as it is.
 
 ## Self-Providing Localization
 

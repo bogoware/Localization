@@ -2,7 +2,7 @@
 
 ![Nuget](https://img.shields.io/nuget/dt/Bogoware.Localization?logo=nuget&style=plastic) ![Nuget](https://img.shields.io/nuget/v/Bogoware.Localization?style=plastic) [![Documentation](https://img.shields.io/badge/docs-online-blue)](https://bogoware.github.io/Localization/)
 
-A .NET localization library where **each message is a class** — its name is the key, its properties are the placeholders. No magic strings, no naming conventions to memorize, no resource files to keep in sync.
+A .NET localization library where **each message is a class** — its name is the key, its properties are the placeholders. No keys to invent, no numbered placeholders to count.
 
 **Supported Platforms:** .NET 8 | .NET 10
 
@@ -21,7 +21,7 @@ public class RequiredFieldError(string fieldName) : ILocalizable
 }
 ```
 
-The fully-qualified type name *is* the key. The properties *are* the placeholders. Rename a class and the compiler tells you; rename a property and the template follows. There is nothing to keep in sync by hand.
+The fully-qualified type name *is* the key. The properties *are* the placeholders. Misspell a class, forget a value or pass one of the wrong type, and the compiler tells you. The templates are matched by name at run time: when you rename a class or a property, rename it in the JSON files too. A message left without a template is still shown, described by its type, and logs a warning.
 
 This is a well-established idea — types as messages — applied to localization. The result is a system that is **type-safe by design** and **simple by default**: one DI call registers everything, culture fallback works automatically, and you can swap providers without touching the rest of your code.
 

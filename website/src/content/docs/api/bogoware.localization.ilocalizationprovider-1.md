@@ -55,4 +55,5 @@ The target culture. When , defaults to
 #### Returns
 
 [String](https://docs.microsoft.com/en-us/dotnet/api/system.string)<br>
-A culture-aware human-readable string for `value`.
+A culture-aware human-readable string for `value`, or  to leave the
+ answer to the next step of the resolution chain.
