@@ -1,0 +1,29 @@
+---
+// What else the library does, each with the page that explains it.
+import { ARROW } from '@mrbogomips/components/line';
+import { REST_FIGURES } from './figures';
+import { urlOf } from './links';
+import type { Lang } from './messages';
+import { HOME } from './text';
+
+interface Props {
+  lang: Lang;
+}
+
+const t = HOME[Astro.props.lang].rest;
+---
+
+<section class="rest" aria-labelledby="h-rest">
+  <div class="wrap">
+    <header class="head"><h2 id="h-rest">{t.title}</h2></header>
+    <ul class="rest__list">
+      {t.items.map(({ title, text, path, more }, i) => (
+        <li class="rest__item">
+          <div class="rest__fig" set:html={REST_FIGURES[i]} />
+          <h3 id={`rest-${i + 1}`}>{title}</h3>
+          <div class="rest__text"><p>{text}</p><a href={urlOf(path)}>{more}<Fragment set:html={ARROW} /></a></div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

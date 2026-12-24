@@ -1,0 +1,29 @@
+---
+// The last word: install it.
+import { ARROW } from '@mrbogomips/components/line';
+import Command from '@mrbogomips/components/line/Command.astro';
+import { INSTALL, urlOf } from './links';
+import type { Lang } from './messages';
+import { HOME } from './text';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = HOME[lang].close;
+---
+
+<section class="close on-wall" aria-labelledby="h-close">
+  <div class="wrap close__in">
+    <h2 id="h-close">{t.title}</h2>
+    <div class="close__act">
+      <Command lang={lang} command={INSTALL} />
+      <p>{t.text}</p>
+      <p class="close__links">
+        <a class="btn btn--chalk" href={urlOf(lang === 'it' ? 'it/getting-started/installation/' : 'getting-started/installation/')}>{t.install}<Fragment set:html={ARROW} /></a>
+        <a class="btn btn--chalkline" href={urlOf('api/')}>{t.api}</a>
+      </p>
+    </div>
+  </div>
+</section>

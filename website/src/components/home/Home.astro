@@ -1,0 +1,40 @@
+---
+// The home of the site: one message, from the class to the words that each reader gets.
+import '@mrbogomips/components/styles/line/figure.css';
+import '@mrbogomips/components/styles/line/controls.css';
+import '@mrbogomips/components/styles/line/command.css';
+import '@mrbogomips/components/styles/line/diagram.css';
+import './opening.css';
+import './slips.css';
+import './answers.css';
+import './sections.css';
+import Answers from './Answers.astro';
+import Close from './Close.astro';
+import type { Lang } from './messages';
+import Opening from './Opening.astro';
+import Response from './Response.astro';
+import Rest from './Rest.astro';
+import Slips from './Slips.astro';
+import Start from './Start.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+<div class="bleed home">
+  <Opening lang={lang} />
+  <Slips lang={lang} />
+  <Answers lang={lang} />
+  <Response lang={lang} />
+  <Start lang={lang} />
+  <Rest lang={lang} />
+  <Close lang={lang} />
+</div>
+
+<script>
+  import { initHome } from './play';
+  initHome();
+</script>

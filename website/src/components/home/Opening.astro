@@ -1,0 +1,86 @@
+---
+// The first screen: what the reader gains, and the message at work. The class stands on one side, the sentence on the other,
+// and a thread joins each property to its word.
+import { ARROW } from '@mrbogomips/components/line';
+import { path } from '@mrbogomips/components/line/drawing';
+import Command from '@mrbogomips/components/line/Command.astro';
+import Icon from '@mrbogomips/components/line/Icon.astro';
+import { INSTALL, NUGET_URL, urlOf } from './links';
+import { fileOf, KEY, placesOf, propertyOf, SENTENCES, VALUES, type Lang, type Property } from './messages';
+import { HOME } from './text';
+import { TALL, wayOf, WIDE, type Shape } from './threads';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = HOME[lang].opening;
+const shown = SENTENCES.find(({ culture }) => culture === lang)!;
+const sentences = [shown, ...SENTENCES.filter((sentence) => sentence !== shown)];
+const places = placesOf(shown);
+const properties = Object.keys(VALUES) as Property[];
+
+const threads = (shape: Shape): string =>
+  properties.map((name) => path(wayOf(shape, name, places[name]), 'ln ln--alt', `data-thread="${name}"`)).join('') +
+  path(wayOf(shape, 'key', 0), 'ln', 'data-thread="key"') +
+  `<path class="run" data-run/>` +
+  `<circle class="dot" data-dot cx="0" cy="0" r="${shape === 'wide' ? 12 : 9}" hidden/>`;
+const drawings = [
+  { shape: 'wide', box: `-100 0 200 ${WIDE.row * WIDE.rows}`, weight: WIDE.weight },
+  { shape: 'tall', box: `0 0 ${TALL.width} ${TALL.row * TALL.rows}`, weight: TALL.weight },
+] as const;
+---
+
+<section class="opening on-wall" aria-labelledby="_top">
+  <div class="wrap">
+    <h1 class="opening__title" id="_top" data-page-title>{t.title}</h1>
+    <div class="opening__lead">
+      <p>{t.lead}</p>
+      <div class="opening__act">
+        <a class="btn btn--chalk" href={urlOf(lang === 'it' ? 'it/getting-started/installation/' : 'getting-started/installation/')}>{t.start}<Fragment set:html={ARROW} /></a>
+        <Command lang={lang} command={INSTALL} />
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="weave" data-weave>
+      <div class="weave__class" translate="no">
+        <p class="weave__out">new <b>FileShared</b>(</p>
+        {properties.map((name) => (
+          <label class="weave__out weave__out--value" data-out={name}>
+            <span>{name}:</span><span class="weave__field">"<input type="text" value={VALUES[name]} maxlength="16" style={`width:${VALUES[name].length}ch`} readonly autocomplete="off" autocapitalize="off" spellcheck="false" data-value={name} />"</span>
+          </label>
+        ))}
+        <p class="weave__end" aria-hidden="true">)</p>
+      </div>
+      <div class="weave__threads" role="img" aria-label={t.scene}>
+        {drawings.map(({ shape, box, weight }) => <svg class={`fig weave__${shape}`} data-shape={shape} viewBox={box} style={`--fw:${weight}`} aria-hidden="true" set:html={threads(shape)} />)}
+      </div>
+      <div class="weave__says" data-says>
+        {sentences.map((sentence, i) => (
+          <div class:list={['says', i === 0 && 'is-on']} data-parity-panel data-sentence={sentence.culture} data-places={JSON.stringify(placesOf(sentence))}>
+            <p class="says__file" translate="no">{fileOf(sentence.culture)}</p>
+            <p class="says__words" lang={sentence.culture}>
+              {sentence.rows.map((row) => {
+                const name = propertyOf(row);
+                return name ? <><b data-fill={name}>{VALUES[name]}</b>{' '}</> : <><span>{row}</span>{' '}</>;
+              })}
+            </p>
+            <p class="says__template" translate="no"><code>"{KEY}": "{sentence.template}"</code></p>
+          </div>
+        ))}
+      </div>
+    </div>
+    <div class="opening__foot">
+      <div class="opening__choose" data-parity-ignore>
+        <div class="pick" role="group" aria-label={t.choose}>
+          {SENTENCES.map(({ culture, name }) => <button type="button" lang={culture} data-culture={culture} aria-pressed={String(culture === lang)}>{name}</button>)}
+        </div>
+        <p>{t.hint}</p>
+      </div>
+      <p class="opening__meta"><a href={NUGET_URL}>{t.nuget}<Icon name="out" /></a><span>{t.platforms}</span><span>{t.license}</span></p>
+    </div>
+  </div>
+</section>
