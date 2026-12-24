@@ -128,7 +128,7 @@ const it: HomeText = {
   opening: {
     title: 'Un solo messaggio nel codice, che ognuno legge nella propria lingua',
     lead: 'Il messaggio si scrive come una classe C#. Il nome trova la traduzione e le proprietà la completano: non ci sono chiavi da inventare né segnaposto da contare.',
-    start: 'Per iniziare',
+    start: 'Inizia da qui',
     nuget: 'Pacchetto NuGet',
     platforms: '.NET 8 e .NET 10',
     license: 'Licenza MIT',
@@ -186,7 +186,7 @@ const it: HomeText = {
   close: {
     title: 'Si comincia da un messaggio',
     text: 'Il pacchetto principale dipende solo dalle astrazioni di .NET per la dependency injection e il logging.',
-    install: 'Per iniziare',
+    install: 'Inizia da qui',
     api: 'Riferimento API',
   },
 };
