@@ -303,3 +303,60 @@ public class CircularRefB : ILocalizable
 {
     public CircularRefA? Other { get; set; }
 }
+
+/// <summary>
+/// Localizable type with two nested values of the same type, to share one instance between them.
+/// Template placeholders: {First}, {Second}
+/// </summary>
+public class TestTwoCurrenciesError(TestInvalidCurrencyError first, TestInvalidCurrencyError second) : ILocalizable
+{
+    public TestInvalidCurrencyError First { get; } = first;
+    public TestInvalidCurrencyError Second { get; } = second;
+}
+
+/// <summary>
+/// Localizable type with a property named Message.
+/// Template placeholders: {Code}, {Message}
+/// </summary>
+public class TestErrorWithMessage(string code, string message) : ILocalizable
+{
+    public string Code { get; } = code;
+    public string Message { get; } = message;
+}
+
+/// <summary>
+/// Hides a property of its base class with one of another type, so that reflection reports both.
+/// Template placeholder: {FieldName}
+/// </summary>
+public class TestHidingError(int fieldName) : TestBaseError("base")
+{
+    public new int FieldName { get; } = fieldName;
+}
+
+/// <summary>
+/// DI provider with no answer of its own, for testing the fall-through to the next step.
+/// </summary>
+public class TestSilentDiProvider : ILocalizationProvider<TestRequiredFieldError>
+{
+    public string Localize(TestRequiredFieldError value, CultureInfo? culture = null) => null!;
+}
+
+/// <summary>
+/// Chain of messages, each with a nested value of its own, for a cycle met after a value already formatted.
+/// Template placeholders: {Leaf}, {Next}
+/// </summary>
+public class TestChainError(TestInvalidCurrencyError leaf) : ILocalizable
+{
+    public TestInvalidCurrencyError Leaf { get; } = leaf;
+    public TestChainError? Next { get; set; }
+}
+
+/// <summary>
+/// Localizable type with a property that cannot be read.
+/// Template placeholder: {FieldName}
+/// </summary>
+public class TestUnreadableError(string fieldName) : ILocalizable
+{
+    public string FieldName { get; } = fieldName;
+    public string Unavailable => throw new InvalidOperationException("Not to be read");
+}

@@ -18,7 +18,7 @@ public static class BogowareLocalizationActivitySource
     internal static Activity? StartCultureResolution(string? culture, string? source)
     {
         var activity = Instance.StartActivity("bogoware.localization.culture_resolution");
-        activity?.SetTag("bogoware.localization.culture", culture ?? "invariant");
+        activity?.SetTag("bogoware.localization.culture", string.IsNullOrEmpty(culture) ? "invariant" : culture);
         activity?.SetTag("bogoware.localization.culture_source", source ?? "default");
         return activity;
     }

@@ -470,4 +470,167 @@ public class LocalizationFormatterTests
             .Should().Throw<LocalizationFormattingException>()
             .WithMessage("*Circular reference*");
     }
+
+    [Fact]
+    public void Format_SameInstanceInTwoProperties_IsNotACircularReference()
+    {
+        var registry = new InMemoryLocalizationRegistryBuilder()
+            .Add<TestInvalidCurrencyError>("'{CurrencyCode}' is not a valid currency")
+            .Add<TestTwoCurrenciesError>("{First}; {Second}")
+            .Build();
+        var formatter = new LocalizationFormatter(registry, EmptyServiceProvider());
+        var shared = new TestInvalidCurrencyError("XYZ");
+
+        var result = formatter.Format(new TestTwoCurrenciesError(shared, shared));
+
+        result.Should().Be("'XYZ' is not a valid currency; 'XYZ' is not a valid currency");
+    }
+
+    [Fact]
+    public void Format_SameInstanceInTwoProperties_BuildsFallback()
+    {
+        var registry = new InMemoryLocalizationRegistryBuilder().Build();
+        var formatter = new LocalizationFormatter(registry, EmptyServiceProvider());
+        var shared = new TestInvalidCurrencyError("XYZ");
+
+        var result = formatter.Format(new TestTwoCurrenciesError(shared, shared));
+
+        result.Should().Be("TestTwoCurrenciesError(First=TestInvalidCurrencyError(CurrencyCode=XYZ), "
+                           + "Second=TestInvalidCurrencyError(CurrencyCode=XYZ))");
+    }
+
+    [Fact]
+    public void Format_CircularReferenceThroughTemplates_Throws()
+    {
+        var registry = new InMemoryLocalizationRegistryBuilder()
+            .Add<CircularRefA>("A of {Other}")
+            .Add<CircularRefB>("B of {Other}")
+            .Build();
+        var formatter = new LocalizationFormatter(registry, EmptyServiceProvider());
+        var a = new CircularRefA();
+        a.Other = new CircularRefB { Other = a };
+
+        FluentActions.Invoking(() => formatter.Format(a))
+            .Should().Throw<LocalizationFormattingException>()
+            .WithMessage("*Circular reference*");
+    }
+
+    [Fact]
+    public void Format_CircularReferenceAfterAFormattedSibling_Throws()
+    {
+        var registry = new InMemoryLocalizationRegistryBuilder().Add<TestChainError>("{Leaf} {Next}").Build();
+        var formatter = new LocalizationFormatter(registry, EmptyServiceProvider());
+        var root = new TestChainError(new TestInvalidCurrencyError("XYZ"));
+        root.Next = root;
+
+        FluentActions.Invoking(() => formatter.Format(root))
+            .Should().Throw<LocalizationFormattingException>()
+            .WithMessage("*Circular reference*");
+    }
+
+    // --- Placeholders ---
+
+    [Fact]
+    public void Format_ValueThatLooksLikeAPlaceholder_IsLeftAsItIs()
+    {
+        var registry = new InMemoryLocalizationRegistryBuilder()
+            .Add<TestInvalidFormatError>("'{FieldName}' must look like {ExpectedFormat}")
+            .Build();
+        var formatter = new LocalizationFormatter(registry, EmptyServiceProvider());
+
+        var result = formatter.Format(new TestInvalidFormatError("{ExpectedFormat}", "AAA-000"));
+
+        result.Should().Be("'{ExpectedFormat}' must look like AAA-000");
+    }
+
+    [Fact]
+    public void Format_NestedTextThatLooksLikeAPlaceholder_IsLeftAsItIs()
+    {
+        var registry = new InMemoryLocalizationRegistryBuilder()
+            .Add<TestInvalidCurrencyError>("{CurrencyCode}")
+            .Add<TestTwoCurrenciesError>("{First}, {Second}")
+            .Build();
+        var formatter = new LocalizationFormatter(registry, EmptyServiceProvider());
+
+        var result = formatter.Format(new TestTwoCurrenciesError(
+            new TestInvalidCurrencyError("{Second}"), new TestInvalidCurrencyError("EUR")));
+
+        result.Should().Be("{Second}, EUR");
+    }
+
+    [Theory]
+    [InlineData("{FieldName} and {FieldName}", "Email and Email")]
+    [InlineData("{{FieldName}}", "{Email}")]
+    [InlineData("{Unknown} {fieldname} {} { FieldName }", "{Unknown} {fieldname} {} { FieldName }")]
+    [InlineData("{FieldName", "{FieldName")]
+    [InlineData("No placeholder", "No placeholder")]
+    public void Format_Template_ReplacesOnlyExactPlaceholders(string template, string expected)
+    {
+        var registry = new InMemoryLocalizationRegistryBuilder().Add<TestRequiredFieldError>(template).Build();
+        var formatter = new LocalizationFormatter(registry, EmptyServiceProvider());
+
+        formatter.Format(new TestRequiredFieldError("Email")).Should().Be(expected);
+    }
+
+    [Fact]
+    public void Format_TemplateWithInheritedProperty_ReplacesPlaceholder()
+    {
+        var registry = new InMemoryLocalizationRegistryBuilder().Add<TestDerivedError>("{FieldName}: {Code}").Build();
+        var formatter = new LocalizationFormatter(registry, EmptyServiceProvider());
+
+        formatter.Format(new TestDerivedError("Email", 42)).Should().Be("Email: 42");
+    }
+
+    [Fact]
+    public void Format_TemplateWithHiddenProperty_UsesTheMostDerivedOne()
+    {
+        var registry = new InMemoryLocalizationRegistryBuilder().Add<TestHidingError>("{FieldName}").Build();
+        var formatter = new LocalizationFormatter(registry, EmptyServiceProvider());
+
+        formatter.Format(new TestHidingError(7)).Should().Be("7");
+    }
+
+    [Fact]
+    public void Format_PropertyNotInTheTemplate_IsNotRead()
+    {
+        var registry = new InMemoryLocalizationRegistryBuilder()
+            .Add<TestUnreadableError>("'{FieldName}' is required")
+            .Build();
+        var formatter = new LocalizationFormatter(registry, EmptyServiceProvider());
+
+        formatter.Format(new TestUnreadableError("Email")).Should().Be("'Email' is required");
+    }
+
+    [Fact]
+    public void Format_TemplateWithMessagePlaceholder_ReplacesIt()
+    {
+        var registry = new InMemoryLocalizationRegistryBuilder().Add<TestErrorWithMessage>("{Code}: {Message}").Build();
+        var formatter = new LocalizationFormatter(registry, EmptyServiceProvider());
+
+        formatter.Format(new TestErrorWithMessage("E1", "disk full")).Should().Be("E1: disk full");
+    }
+
+    [Fact]
+    public void Format_BuildsFallback_LeavesMessageOut()
+    {
+        var registry = new InMemoryLocalizationRegistryBuilder().Build();
+        var formatter = new LocalizationFormatter(registry, EmptyServiceProvider());
+
+        formatter.Format(new TestErrorWithMessage("E1", "disk full")).Should().Be("TestErrorWithMessage(Code=E1)");
+    }
+
+    // --- DI provider with no answer ---
+
+    [Fact]
+    public void Format_DiProvider_ReturningNull_FallsThroughToTheRegistry()
+    {
+        var registry = new InMemoryLocalizationRegistryBuilder()
+            .Add<TestRequiredFieldError>("'{FieldName}' is required")
+            .Build();
+        var services = new ServiceCollection();
+        services.AddSingleton<ILocalizationProvider<TestRequiredFieldError>>(new TestSilentDiProvider());
+        var formatter = new LocalizationFormatter(registry, services.BuildServiceProvider());
+
+        formatter.Format(new TestRequiredFieldError("Email")).Should().Be("'Email' is required");
+    }
 }

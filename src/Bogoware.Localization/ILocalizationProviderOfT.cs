@@ -42,6 +42,10 @@ public interface ILocalizationProvider<in T>
     /// The target culture. When <see langword="null"/>, defaults to
     /// <see cref="CultureInfo.CurrentUICulture"/> at the discretion of the implementor.
     /// </param>
-    /// <returns>A culture-aware human-readable string for <paramref name="value"/>.</returns>
+    /// <returns>
+    /// A culture-aware human-readable string for <paramref name="value"/>, or <see langword="null"/> to leave the
+    /// answer to the next step of the resolution chain. With nullable reference types enabled, write
+    /// <c>return null!;</c>.
+    /// </returns>
     string Localize(T value, CultureInfo? culture = null);
 }

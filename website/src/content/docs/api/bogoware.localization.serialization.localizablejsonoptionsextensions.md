@@ -43,7 +43,7 @@ The serialization mode. Defaults to [LocalizationSerializationMode.Auto](/Locali
  which localizes all [ILocalizable](/Localization/api/bogowarelocalizationilocalizable/) properties plus `[Localize]`-marked ones.
 
 `culture` [CultureInfo](https://docs.microsoft.com/en-us/dotnet/api/system.globalization.cultureinfo)<br>
-An optional fixed culture for localization. When  (default),
+An optional fixed culture for localization. When `null` (default),
  [CultureInfo.CurrentUICulture](https://docs.microsoft.com/en-us/dotnet/api/system.globalization.cultureinfo.currentuiculture) is evaluated at serialization time,
  which is the correct behavior for per-request culture in ASP.NET.
 

@@ -128,7 +128,7 @@ public LocalizationFormattingException(string message, Type targetType)
 A description of the formatting failure.
 
 `targetType` [Type](https://docs.microsoft.com/en-us/dotnet/api/system.type)<br>
-The type being localized when the failure occurred, or  if unknown.
+The type being localized when the failure occurred, or `null` if unknown.
 
 ### **LocalizationFormattingException(String, Exception, Type)**
 
@@ -145,7 +145,7 @@ A description of the formatting failure.
 The exception that caused the formatting failure.
 
 `targetType` [Type](https://docs.microsoft.com/en-us/dotnet/api/system.type)<br>
-The type being localized when the failure occurred, or  if unknown.
+The type being localized when the failure occurred, or `null` if unknown.
 
 ## Events
 

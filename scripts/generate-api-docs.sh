@@ -39,6 +39,9 @@ fi
 
 echo "Found DLL: $DLL_FILE"
 
+# xmldoc2md drops <see langword="null"/> and leaves a hole in the sentence: write the word as code
+sed -E 's#<see langword="([a-z]+)" ?/>#<c>\1</c>#g' "$XML_FILE" > "$XML_FILE.tmp" && mv "$XML_FILE.tmp" "$XML_FILE"
+
 # Every page of the folder is generated: start from an empty folder, so no page of a removed type
 # is left behind and no generated page is written over an old one
 mkdir -p "$DOCS_API_DIR"

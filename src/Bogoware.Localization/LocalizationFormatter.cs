@@ -1,6 +1,7 @@
 using System.Collections.Concurrent;
 using System.Globalization;
 using System.Reflection;
+using System.Text.RegularExpressions;
 using Microsoft.Extensions.Logging;
 
 namespace Bogoware.Localization;
@@ -53,14 +54,31 @@ public class LocalizationFormatter(
         return result;
     }
 
-    private string FormatCore(ILocalizable value, CultureInfo culture, HashSet<object> visited)
+    /// <summary>
+    /// Formats <paramref name="value"/> through the resolution chain. <paramref name="ancestors"/> holds the values
+    /// being formatted, from the outermost to the one that contains this: a value found among them is a cycle, while
+    /// the same instance in two sibling properties is not.
+    /// </summary>
+    private string FormatCore(ILocalizable value, CultureInfo culture, HashSet<object> ancestors)
     {
-        if (!visited.Add(value))
+        if (!ancestors.Add(value))
             throw new LocalizationFormattingException(
                 $"Circular reference detected while formatting type '{value.GetType().FullName}'. " +
                 "Ensure your ILocalizable object graph does not contain cycles.",
                 value.GetType());
 
+        try
+        {
+            return Resolve(value, culture, ancestors);
+        }
+        finally
+        {
+            ancestors.Remove(value);
+        }
+    }
+
+    private string Resolve(ILocalizable value, CultureInfo culture, HashSet<object> ancestors)
+    {
         var runtimeType = value.GetType();
         var typeName = runtimeType.FullName!;
 
@@ -90,16 +108,18 @@ public class LocalizationFormatter(
         {
             if (logger is not null)
                 Log.ResolvedVia(logger, typeName, "registry template");
-            return FormatTemplate(template, value, culture, visited);
+            return FormatTemplate(template, value, culture, ancestors);
         }
 
         // 4. Fallback
         if (logger is not null)
             Log.FallbackUsed(logger, typeName);
-        return BuildFallback(value, culture, visited);
+        return BuildFallback(value, culture, ancestors);
     }
 
     private static readonly ConcurrentDictionary<Type, MethodInfo> _localizeMethodCache = new();
+
+    private static readonly Regex Placeholder = new(@"\{([^{}]+)\}", RegexOptions.CultureInvariant);
 
     private string? TryFormatViaDiProvider(Type runtimeType, object value, CultureInfo culture)
     {
@@ -130,43 +150,48 @@ public class LocalizationFormatter(
     /// <param name="template">The format template containing <c>{PropertyName}</c> placeholders.</param>
     /// <param name="source">The object whose public instance properties supply placeholder values.</param>
     /// <param name="culture">The culture to use when recursively formatting nested <see cref="ILocalizable"/> values.</param>
-    /// <param name="visited">Tracks already-visited objects to detect circular references.</param>
+    /// <param name="ancestors">The values being formatted around this one, to detect circular references.</param>
     /// <returns>The template with all matching placeholders replaced by property values.</returns>
     /// <remarks>
-    /// Properties named <c>Message</c> are excluded from substitution. Only public readable
-    /// instance properties are considered. Unmatched placeholders are left as-is.
+    /// Only public readable instance properties are considered. Unmatched placeholders are left as-is,
+    /// and so is a value that looks like a placeholder.
     /// If a property value implements <see cref="ILocalizable"/>, it is formatted recursively
     /// through the full resolution chain instead of calling <see cref="object.ToString()"/>.
     /// Circular <see cref="ILocalizable"/> references throw <see cref="LocalizationFormattingException"/>.
     /// </remarks>
-    private string FormatTemplate(string template, object source, CultureInfo culture, HashSet<object> visited)
+    private string FormatTemplate(string template, object source, CultureInfo culture, HashSet<object> ancestors)
     {
+        // A property that hides an inherited one comes first: it is the one that counts.
         var props = source.GetType()
             .GetProperties(BindingFlags.Public | BindingFlags.Instance)
-            .Where(p => p.Name != "Message" && p.CanRead);
+            .Where(p => p.CanRead)
+            .DistinctBy(p => p.Name)
+            .ToDictionary(p => p.Name);
+        var values = new Dictionary<string, string>();
 
-        var result = template;
-        foreach (var prop in props)
+        // One pass over the template: the text of a value is never searched for placeholders.
+        return Placeholder.Replace(template, match =>
         {
-            var value = prop.GetValue(source);
-            var placeholder = $"{{{prop.Name}}}";
-            if (result.Contains(placeholder))
-            {
-                var formatted = value is ILocalizable localizable
-                    ? FormatCore(localizable, culture, visited)
-                    : value?.ToString() ?? "";
-                result = result.Replace(placeholder, formatted);
-            }
-        }
-        return result;
+            var name = match.Groups[1].Value;
+            if (!props.TryGetValue(name, out var prop))
+                return match.Value;
+            if (!values.TryGetValue(name, out var formatted))
+                values[name] = formatted = FormatValue(prop.GetValue(source), culture, ancestors);
+            return formatted;
+        });
     }
+
+    private string FormatValue(object? value, CultureInfo culture, HashSet<object> ancestors)
+        => value is ILocalizable localizable
+            ? FormatCore(localizable, culture, ancestors)
+            : value?.ToString() ?? "";
 
     /// <summary>
     /// Produces a fallback string in the form <c>TypeName(Prop=val, ...)</c>.
     /// </summary>
     /// <param name="source">The object to describe.</param>
     /// <param name="culture">The culture to use when recursively formatting nested <see cref="ILocalizable"/> values.</param>
-    /// <param name="visited">Tracks already-visited objects to detect circular references.</param>
+    /// <param name="ancestors">The values being formatted around this one, to detect circular references.</param>
     /// <returns>A diagnostic-style string representation.</returns>
     /// <remarks>
     /// Only public instance properties declared directly on the source type are included
@@ -176,21 +201,15 @@ public class LocalizationFormatter(
     /// through the full resolution chain instead of calling <see cref="object.ToString()"/>.
     /// Circular <see cref="ILocalizable"/> references throw <see cref="LocalizationFormattingException"/>.
     /// </remarks>
-    private string BuildFallback(object source, CultureInfo culture, HashSet<object> visited)
+    private string BuildFallback(object source, CultureInfo culture, HashSet<object> ancestors)
     {
         var typeName = source.GetType().Name;
         var props = source.GetType()
             .GetProperties(BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly)
             .Where(p => p.Name != "Message" && p.CanRead);
 
-        var attrs = string.Join(", ", props.Select(p =>
-        {
-            var value = p.GetValue(source);
-            var formatted = value is ILocalizable localizable
-                ? FormatCore(localizable, culture, visited)
-                : $"{value}";
-            return $"{p.Name}={formatted}";
-        }));
+        var attrs = string.Join(", ",
+            props.Select(p => $"{p.Name}={FormatValue(p.GetValue(source), culture, ancestors)}"));
         return attrs.Length > 0 ? $"{typeName}({attrs})" : typeName;
     }
 }

@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.4] - 2026-12-24
+
+### Fixed
+- A `{Message}` placeholder is replaced by the `Message` property like any other; until now it was left in the text. The fallback `TypeName(Prop=val)` still leaves `Message` out
+- The same `ILocalizable` instance in two properties of a message no longer throws the "Circular reference" `LocalizationFormattingException`; real cycles still do
+- A value whose text looks like a placeholder (for example `{File}`) is written as it is, instead of being replaced by the property of that name. A property that the template does not mention is no longer read
+- `EnableDiagnostics` now emits the `bogoware.localization.culture_resolution` activity for each request, with the culture and the provider that determined it; the activity was declared but never started
+
 ## [0.5.0] - 2026-03-09
 
 ### Added
@@ -73,7 +81,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - DI integration via `IServiceCollection` extension methods
 - Comprehensive XML documentation
 
-[Unreleased]: https://github.com/bogoware/Localization/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/bogoware/Localization/compare/v0.5.4...HEAD
+[0.5.4]: https://github.com/bogoware/Localization/compare/v0.5.3...v0.5.4
 [0.5.0]: https://github.com/bogoware/Localization/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/bogoware/Localization/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/bogoware/Localization/compare/v0.2.0...v0.3.0
