@@ -578,6 +578,15 @@ public class LocalizationFormatterTests
     }
 
     [Fact]
+    public void Format_TemplateWithMessagePlaceholder_ReplacesIt()
+    {
+        var registry = new InMemoryLocalizationRegistryBuilder().Add<TestErrorWithMessage>("{Code}: {Message}").Build();
+        var formatter = new LocalizationFormatter(registry, EmptyServiceProvider());
+
+        formatter.Format(new TestErrorWithMessage("E1", "disk full")).Should().Be("E1: disk full");
+    }
+
+    [Fact]
     public void Format_BuildsFallback_LeavesMessageOut()
     {
         var registry = new InMemoryLocalizationRegistryBuilder().Build();

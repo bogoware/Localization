@@ -153,9 +153,8 @@ public class LocalizationFormatter(
     /// <param name="ancestors">The values being formatted around this one, to detect circular references.</param>
     /// <returns>The template with all matching placeholders replaced by property values.</returns>
     /// <remarks>
-    /// Properties named <c>Message</c> are excluded from substitution. Only public readable
-    /// instance properties are considered. Unmatched placeholders are left as-is, and so is a value
-    /// that looks like a placeholder.
+    /// Only public readable instance properties are considered. Unmatched placeholders are left as-is,
+    /// and so is a value that looks like a placeholder.
     /// If a property value implements <see cref="ILocalizable"/>, it is formatted recursively
     /// through the full resolution chain instead of calling <see cref="object.ToString()"/>.
     /// Circular <see cref="ILocalizable"/> references throw <see cref="LocalizationFormattingException"/>.
@@ -165,7 +164,7 @@ public class LocalizationFormatter(
         // A property that hides an inherited one comes first: it is the one that counts.
         var props = source.GetType()
             .GetProperties(BindingFlags.Public | BindingFlags.Instance)
-            .Where(p => p.Name != "Message" && p.CanRead)
+            .Where(p => p.CanRead)
             .DistinctBy(p => p.Name)
             .ToDictionary(p => p.Name);
         var values = new Dictionary<string, string>();
