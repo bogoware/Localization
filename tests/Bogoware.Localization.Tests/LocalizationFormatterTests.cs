@@ -515,6 +515,19 @@ public class LocalizationFormatterTests
             .WithMessage("*Circular reference*");
     }
 
+    [Fact]
+    public void Format_CircularReferenceAfterAFormattedSibling_Throws()
+    {
+        var registry = new InMemoryLocalizationRegistryBuilder().Add<TestChainError>("{Leaf} {Next}").Build();
+        var formatter = new LocalizationFormatter(registry, EmptyServiceProvider());
+        var root = new TestChainError(new TestInvalidCurrencyError("XYZ"));
+        root.Next = root;
+
+        FluentActions.Invoking(() => formatter.Format(root))
+            .Should().Throw<LocalizationFormattingException>()
+            .WithMessage("*Circular reference*");
+    }
+
     // --- Placeholders ---
 
     [Fact]
@@ -575,6 +588,17 @@ public class LocalizationFormatterTests
         var formatter = new LocalizationFormatter(registry, EmptyServiceProvider());
 
         formatter.Format(new TestHidingError(7)).Should().Be("7");
+    }
+
+    [Fact]
+    public void Format_PropertyNotInTheTemplate_IsNotRead()
+    {
+        var registry = new InMemoryLocalizationRegistryBuilder()
+            .Add<TestUnreadableError>("'{FieldName}' is required")
+            .Build();
+        var formatter = new LocalizationFormatter(registry, EmptyServiceProvider());
+
+        formatter.Format(new TestUnreadableError("Email")).Should().Be("'Email' is required");
     }
 
     [Fact]

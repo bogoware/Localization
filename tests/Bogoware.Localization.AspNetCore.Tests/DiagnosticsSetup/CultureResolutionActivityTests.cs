@@ -1,59 +1,67 @@
-using System.Collections.Concurrent;
-using System.Diagnostics;
+using System.Text.Json;
 using AwesomeAssertions;
-using Bogoware.Localization.AspNetCore.Diagnostics;
 using Bogoware.Localization.AspNetCore.Tests.Fixtures;
-using Microsoft.AspNetCore.Mvc.Testing;
 
 namespace Bogoware.Localization.AspNetCore.Tests.DiagnosticsSetup;
 
 public sealed class CultureResolutionActivityTests(
     DiagnosticsSetupFixture factory,
-    DefaultSetupFixture withoutDiagnostics) : IClassFixture<DiagnosticsSetupFixture>, IClassFixture<DefaultSetupFixture>
+    DiagnosticsInvariantCultureFixture invariantCulture,
+    DiagnosticsWithBufferingFixture withBuffering,
+    DefaultSetupFixture withoutDiagnostics)
+    : IClassFixture<DiagnosticsSetupFixture>,
+        IClassFixture<DiagnosticsInvariantCultureFixture>,
+        IClassFixture<DiagnosticsWithBufferingFixture>,
+        IClassFixture<DefaultSetupFixture>
 {
-    private const string Operation = "bogoware.localization.culture_resolution";
-
     [Theory]
     [InlineData("it-IT", "it-IT", "AcceptLanguageHeaderRequestCultureProvider")]
     [InlineData("fr-FR", "en-US", "default")]
     [InlineData(null, "en-US", "default")]
     public async Task Culture_Resolution_Is_Traced(string? acceptLanguage, string culture, string source)
-    {
-        var activity = (await TraceAsync(factory, acceptLanguage)).Should().ContainSingle().Subject;
+        => ShouldHaveTracedTheCulture(await RequestTrace.SendAsync(factory, acceptLanguage), culture, source);
 
+    [Fact]
+    public async Task The_Traced_Culture_Is_The_One_Of_The_Texts()
+    {
+        var trace = await RequestTrace.SendAsync(factory, url: "/api/orders/1?culture=en-US&ui-culture=it-IT");
+
+        ShouldHaveTracedTheCulture(trace, "it-IT", "QueryStringRequestCultureProvider");
+        StatusOf(trace).Should().StartWith("L'ordine");
+    }
+
+    [Fact]
+    public async Task The_Invariant_Culture_Is_Traced_By_Name()
+        => ShouldHaveTracedTheCulture(await RequestTrace.SendAsync(invariantCulture), "invariant", "default");
+
+    [Fact]
+    public async Task Culture_And_Response_Are_Both_Traced_With_Response_Buffering()
+    {
+        var trace = await RequestTrace.SendAsync(withBuffering, "it-IT");
+
+        trace.Activities.Select(a => a.OperationName)
+            .Should().BeEquivalentTo([RequestTrace.CultureResolution, RequestTrace.Response]);
+        trace.Activities.Single(a => a.OperationName == RequestTrace.Response)
+            .GetTagItem("bogoware.localization.path").Should().Be("/api/orders/1");
+        StatusOf(trace).Should().StartWith("L'ordine");
+    }
+
+    [Fact]
+    public async Task Nothing_Is_Traced_Without_Diagnostics()
+        => (await RequestTrace.SendAsync(withoutDiagnostics, "it-IT")).Activities.Should().BeEmpty();
+
+    private static void ShouldHaveTracedTheCulture(RequestTrace trace, string culture, string source)
+    {
+        var activity = trace.Activities.Should().ContainSingle().Subject;
+
+        activity.OperationName.Should().Be(RequestTrace.CultureResolution);
         activity.GetTagItem("bogoware.localization.culture").Should().Be(culture);
         activity.GetTagItem("bogoware.localization.culture_source").Should().Be(source);
     }
 
-    [Fact]
-    public async Task Culture_Resolution_Is_Not_Traced_Without_Diagnostics()
-        => (await TraceAsync(withoutDiagnostics, "it-IT")).Should().BeEmpty();
-
-    /// <summary>
-    /// The culture activities of one request. The listener hears the whole process, so the request carries
-    /// a trace of its own to tell its activities from those of the tests that run at the same time.
-    /// </summary>
-    private static async Task<IReadOnlyList<Activity>> TraceAsync(
-        WebApplicationFactory<Program> host, string? acceptLanguage)
+    private static string? StatusOf(RequestTrace trace)
     {
-        var stopped = new ConcurrentQueue<Activity>();
-        using var listener = new ActivityListener
-        {
-            ShouldListenTo = source => source.Name is BogowareLocalizationActivitySource.SourceName or "Microsoft.AspNetCore",
-            Sample = (ref ActivityCreationOptions<ActivityContext> _) => ActivitySamplingResult.AllData,
-            ActivityStopped = stopped.Enqueue
-        };
-        ActivitySource.AddActivityListener(listener);
-
-        var trace = ActivityTraceId.CreateRandom();
-        using var request = new HttpRequestMessage(HttpMethod.Get, "/api/orders/1");
-        request.Headers.Add("traceparent", $"00-{trace}-{ActivitySpanId.CreateRandom()}-01");
-        if (acceptLanguage is not null)
-            request.Headers.AcceptLanguage.ParseAdd(acceptLanguage);
-
-        using var response = await host.CreateClient().SendAsync(request);
-        response.EnsureSuccessStatusCode();
-
-        return stopped.Where(a => a.OperationName == Operation && a.TraceId == trace).ToList();
+        using var doc = JsonDocument.Parse(trace.Body);
+        return doc.RootElement.GetProperty("status").GetString();
     }
 }

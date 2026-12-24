@@ -340,3 +340,23 @@ public class TestSilentDiProvider : ILocalizationProvider<TestRequiredFieldError
 {
     public string Localize(TestRequiredFieldError value, CultureInfo? culture = null) => null!;
 }
+
+/// <summary>
+/// Chain of messages, each with a nested value of its own, for a cycle met after a value already formatted.
+/// Template placeholders: {Leaf}, {Next}
+/// </summary>
+public class TestChainError(TestInvalidCurrencyError leaf) : ILocalizable
+{
+    public TestInvalidCurrencyError Leaf { get; } = leaf;
+    public TestChainError? Next { get; set; }
+}
+
+/// <summary>
+/// Localizable type with a property that cannot be read.
+/// Template placeholder: {FieldName}
+/// </summary>
+public class TestUnreadableError(string fieldName) : ILocalizable
+{
+    public string FieldName { get; } = fieldName;
+    public string Unavailable => throw new InvalidOperationException("Not to be read");
+}
