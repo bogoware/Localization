@@ -17,16 +17,13 @@ For a request with culture `pt-BR` (Portuguese, Brazil):
 
 ```mermaid
 flowchart TD
-  accTitle: The three cultures of a request for pt-BR
-  accDescr: The registry looks for pt-BR, then for pt, then for the invariant culture. The first template found is used. When none has one, the provider chain goes on.
-  exact[pt-BR] -- no template --> parent[pt]
-  parent -- no template --> invariant[invariant culture]
-  invariant -- no template --> next[next step of the provider chain]
-  exact -- found --> used[the template is used]
-  parent -- found --> used
-  invariant -- found --> used
-%% ink1: used
+  accTitle: The cultures tried, in order, for a request in pt-BR
+  accDescr: The registry looks for a template for pt-BR, then for pt, then for the invariant culture. When none of them has one, the provider chain goes on with its next step.
+  exact["pt-BR<br/>exact culture"] --> parent["pt<br/>parent culture"]
+  parent --> invariant["invariant culture"]
+  invariant --> next["next step of the chain"]
 %% ink2: exact parent invariant
+%% ink3: next
 ```
 
 Only one parent is tried. For `zh-Hant-TW` the registry looks for `zh-Hant-TW`, `zh-Hant` and the invariant culture, and never for `zh`.

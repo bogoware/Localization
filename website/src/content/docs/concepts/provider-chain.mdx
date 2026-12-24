@@ -26,16 +26,11 @@ The `ILocalizationFormatter` resolves localized strings through a chain of provi
 
 ```mermaid
 flowchart TD
-  accTitle: The provider chain
-  accDescr: The formatter asks the message itself, then the provider registered for its type, then the registry. The first that answers gives the string. When none does, the formatter describes the message and logs a warning.
-  message[message] --> self{self-provider?}
-  self -- no --> di{DI provider?}
-  di -- no answer --> registry{template?}
-  registry -- no --> fallback[default format, with a warning]
-  self -- yes --> text[localized string]
-  di -- yes --> text
-  registry -- yes --> text
-%% ink1: text
+  accTitle: Each step is asked only when the one before it has no answer
+  accDescr: The message itself, then the provider registered for its type, then the registry template, then the default format, which always answers and logs a warning.
+  self["self-provider<br/>ILocalizationProvider"] --> di["DI provider<br/>ILocalizationProvider&lt;T&gt;"]
+  di --> registry["registry template<br/>ILocalizationRegistry"]
+  registry --> fallback["default format<br/>with a warning in the log"]
 %% ink2: self di registry
 %% ink3: fallback
 ```

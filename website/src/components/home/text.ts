@@ -18,8 +18,6 @@ export interface HomeText {
     readonly scene: string;
     readonly hint: string;
     readonly choose: string;
-    /** The sentence in the languages that the drawing does not show, on a page without scripts. */
-    readonly others: string;
   };
   readonly slips: {
     readonly title: string;
@@ -70,7 +68,6 @@ const en: HomeText = {
     scene: 'Three lines join a C# class to a sentence. The first goes from the name of the class to the file that holds the sentence. The other two go from the properties Sender and File to their places among the words, and trade places when the language changes.',
     hint: 'Change the language, or the two values.',
     choose: 'Language of the sentence',
-    others: 'The same message in the other languages',
   },
   slips: {
     title: 'Slips stop at the build, before a customer reads them',
@@ -138,7 +135,6 @@ const it: HomeText = {
     scene: 'Tre linee uniscono una classe C# a una frase. La prima va dal nome della classe al file che contiene la frase. Le altre due vanno dalle proprietà Sender e File al loro posto tra le parole, e si scambiano di posto quando cambia la lingua.',
     hint: 'Si possono cambiare la lingua e i due valori.',
     choose: 'Lingua della frase',
-    others: 'Lo stesso messaggio nelle altre lingue',
   },
   slips: {
     title: 'Le sviste si fermano alla compilazione, prima che le legga un cliente',
