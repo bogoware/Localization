@@ -1,0 +1,10 @@
+---
+// Code that may go to a new line only at its own joints: `ILocalizationProvider` + `<FileShared>`.
+interface Props {
+  text: string;
+}
+
+const pieces = Astro.props.text.split(/(?=<)|(?<=[([=])/);
+---
+
+{pieces.map((piece, i) => <>{i > 0 && <wbr />}{piece}</>)}

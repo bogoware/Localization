@@ -1,6 +1,7 @@
 ---
 // Why a class: the same slip made twice. With a string key it goes through the build and reaches the customer; with a class
 // it stops at the build.
+import Breakable from './Breakable.astro';
 import { SLIPS, type Lang } from './messages';
 import { HOME } from './text';
 
@@ -24,7 +25,7 @@ const t = HOME[Astro.props.lang].slips;
           <div class="slip__pair">
             <div class="fate">
               <p class="fate__who">{t.withKey}</p>
-              <p class="fate__code" translate="no"><code>{withKey}</code></p>
+              <p class="fate__code" translate="no"><code><Breakable text={withKey} /></code></p>
               <dl class="fate__way">
                 <div class="fate__stop"><dt>{t.build}</dt><dd>{t.passes}</dd></div>
                 <div class="fate__stop fate__stop--end" data-arrives><dt>{t.reader}</dt><dd class="fate__big">{read ? <q lang="en">{read}</q> : t.crash}</dd></div>
@@ -32,7 +33,7 @@ const t = HOME[Astro.props.lang].slips;
             </div>
             <div class="fate">
               <p class="fate__who">{t.withClass}</p>
-              <p class="fate__code" translate="no"><code>{withClass}</code></p>
+              <p class="fate__code" translate="no"><code><Breakable text={withClass} /></code></p>
               <dl class="fate__way">
                 <div class="fate__stop fate__stop--halt" data-arrives><dt>{t.build}</dt><dd lang="en" translate="no"><code>{error}</code></dd></div>
                 <div class="fate__stop fate__stop--end fate__stop--never"><dt>{t.reader}</dt><dd class="fate__big">{t.never}</dd></div>
