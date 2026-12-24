@@ -63,9 +63,10 @@ const drawings = [
           <div class:list={['says', i === 0 && 'is-on']} data-parity-panel data-sentence={sentence.culture} data-places={JSON.stringify(placesOf(sentence))}>
             <p class="says__file" translate="no">{fileOf(sentence.culture)}</p>
             <p class="says__words" lang={sentence.culture}>
-              {sentence.rows.map((row) => {
+              {sentence.rows.map((row, r) => {
                 const name = propertyOf(row);
-                return name ? <><b data-fill={name}>{VALUES[name]}</b>{' '}</> : <><span>{row}</span>{' '}</>;
+                const space = r < sentence.rows.length - 1 ? ' ' : '';
+                return name ? <><b data-fill={name}>{VALUES[name]}</b>{space}</> : <><span>{row}</span>{space}</>;
               })}
             </p>
             <p class="says__template" translate="no"><code>"{KEY}": "{sentence.template}"</code></p>
