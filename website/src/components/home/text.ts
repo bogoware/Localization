@@ -126,7 +126,7 @@ const en: HomeText = {
 
 const it: HomeText = {
   opening: {
-    title: 'Un solo messaggio nel codice, nella lingua di chi legge',
+    title: 'Un solo messaggio nel codice, che ognuno legge nella propria lingua',
     lead: 'Ogni messaggio è una classe C#. Il nome della classe individua la traduzione e le proprietà la completano, senza chiavi da inventare né segnaposto da contare.',
     start: 'Inizia da qui',
     nuget: 'Pacchetto NuGet',
