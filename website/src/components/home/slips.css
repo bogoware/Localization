@@ -1,0 +1,33 @@
+/* Why a class: one slip, two fates, each on a line that goes down from the code to the customer. */
+.slips { background: var(--ground); padding-block: clamp(4rem, 9vw, 8rem); }
+.slips__choose { margin-bottom: var(--s-6); }
+.js .slip:not(.is-on) { display: none; }
+.js .slip__name { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); }
+html:not(.js) .slips__choose { display: none; }
+.slip__name { font-size: var(--fs-h2); margin-block: var(--s-8) var(--s-4); }
+.slip__pair { display: grid; gap: var(--s-8) clamp(2rem, 6vw, 6rem); }
+@media (min-width: 900px) { .slip__pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.fate { --bar: 6px; --lane: 1rem; min-width: 0; }
+.fate__who { font: 500 var(--fs-body)/1.3 var(--font-text); color: var(--ink-2); margin-bottom: .6rem; }
+.fate__code { background: var(--ground-2); padding: 1rem 1.1rem; font-size: 1rem; line-height: 1.5; overflow-wrap: anywhere; min-height: 3.6rem; }
+.fate__stop { position: relative; padding: 2.1rem 0 0 3.25rem; }
+.fate__stop::before { content: ""; position: absolute; left: var(--lane); top: 0; bottom: 0; width: var(--bar); background: var(--ink); }
+.fate__stop--end::before { bottom: auto; height: 2.6rem; }
+.fate__stop::after { content: ""; position: absolute; left: calc(var(--lane) + var(--bar) / 2 - .7rem); top: 1.95rem; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: var(--ground); border: 4px solid var(--ink); box-sizing: border-box; }
+.fate__stop--halt::before { bottom: auto; height: 2.6rem; }
+.fate__stop--halt::after { background: var(--line); border-color: var(--line); }
+.fate__stop--never::before { background: none; width: 0; border-left: 5px dotted var(--ink-3); top: -.1rem; height: 2rem; }
+.fate__stop--never::after { border-color: var(--ink-3); border-width: 3px; }
+/* what waits between the build that stops and the customer */
+.fate__stop--halt { padding-bottom: 0; }
+.fate__stop--halt dd::after { content: ""; position: absolute; left: var(--lane); top: 3.6rem; bottom: 0; border-left: 5px dotted var(--ink-3); }
+.fate dt { font-size: var(--fs-small); color: var(--ink-2); line-height: 1.3; }
+.fate dd { font-size: var(--fs-body); line-height: 1.45; margin-top: .15rem; }
+.fate__stop--halt code { font-weight: 500; overflow-wrap: anywhere; }
+.fate dd.fate__big { font: 400 var(--fs-display-3)/1.08 var(--font-display); letter-spacing: -0.03em; text-wrap: balance; }
+.fate__stop--never .fate__big { color: var(--ink-2); }
+.dot-html { position: absolute; z-index: 1; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: var(--signal); border: 3px solid var(--ink); box-sizing: border-box; pointer-events: none; }
+.dot-html--fate { left: calc(1rem + 3px - .7rem); top: 1.95rem; }
+.slips__fine { margin-top: var(--s-7); max-width: 46rem; font-size: var(--fs-small); color: var(--ink-2); }
+[data-theme="dark"] .dot-html { border-color: var(--ground); }

@@ -1,0 +1,31 @@
+---
+// The whole program, file by file.
+import Code from '@mrbogomips/theme/line/Code.astro';
+import { CLASS_CODE, fileOf, PACKAGES_CODE, PROGRAM_CODE, PROJECT_CODE, SENTENCES, templateCode, type Lang } from './messages';
+import { HOME } from './text';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = HOME[lang].start;
+const templates = SENTENCES.filter(({ culture }) => culture === 'en' || culture === 'it');
+---
+
+<section class="start" id="start" aria-labelledby="h-start">
+  <div class="wrap">
+    <header class="head"><h2 id="h-start">{t.title}</h2><p set:html={t.leadHtml} /></header>
+    <div class="start__files">
+      <div>
+        <Code code={PACKAGES_CODE} language="bash" lang={lang} />
+        <Code title="FileShared.cs" code={CLASS_CODE} language="csharp" lang={lang} />
+        {templates.map(({ culture, template }) => <Code title={`Resources/${fileOf(culture)}`} code={templateCode(template)} language="json" lang={lang} />)}
+      </div>
+      <div>
+        <Code title="MyApp.csproj" code={PROJECT_CODE} language="xml" lang={lang} />
+        <Code title="Program.cs" code={PROGRAM_CODE} language="csharp" lang={lang} />
+      </div>
+    </div>
+  </div>
+</section>

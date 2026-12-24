@@ -1,6 +1,6 @@
 ---
 title: The Provider Resolution Chain
-description: How the localization formatter resolves strings through a four-step provider chain
+description: How the localization formatter finds the string of a message, through a chain of four steps that always runs in the same order.
 sidebar:
   label: Provider Chain
   order: 3
@@ -24,6 +24,17 @@ The `ILocalizationFormatter` resolves localized strings through a chain of provi
 
 </Steps>
 
+```mermaid
+flowchart TD
+  accTitle: Each step is asked only when the one before it has no answer
+  accDescr: The message itself, then the provider registered for its type, then the registry template, then the default format, which always answers and logs a warning.
+  self["self-provider<br/>ILocalizationProvider"] --> di["DI provider<br/>ILocalizationProvider&lt;T&gt;"]
+  di --> registry["registry template<br/>ILocalizationRegistry"]
+  registry --> fallback["default format<br/>with a warning in the log"]
+%% ink2: self di registry
+%% ink3: fallback
+```
+
 ## Self-Provider
 
 The highest priority. Implement `ILocalizationProvider` directly on your type:
@@ -31,7 +42,7 @@ The highest priority. Implement `ILocalizationProvider` directly on your type:
 ```csharp
 public class SpecialError : ILocalizable, ILocalizationProvider
 {
-    public string Localize(CultureInfo culture) => "Special error message";
+    public string Localize(CultureInfo? culture = null) => "Special error message";
 }
 ```
 
@@ -42,10 +53,10 @@ Register a provider for a specific type in the DI container:
 ```csharp
 public class OrderErrorProvider : ILocalizationProvider<OrderError>
 {
-    public string? Localize(OrderError instance, CultureInfo culture)
+    public string Localize(OrderError value, CultureInfo? culture = null)
     {
         // Custom localization logic
-        return $"Order {instance.OrderId} failed: {instance.Reason}";
+        return $"Order {value.OrderId} failed: {value.Reason}";
     }
 }
 
@@ -71,7 +82,7 @@ When no other provider returns a result, the formatter produces a diagnostic str
 OrderError(OrderId=12345, Reason=Payment declined)
 ```
 
-This ensures that the formatter always returns a meaningful string, even without configured templates.
+The formatter therefore always returns a readable string, even without a template, and logs a warning with the full name of the type.
 
 ## Recursive Resolution
 

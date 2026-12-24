@@ -1,0 +1,80 @@
+/* The first screen: what the reader gains, and the threads from the class to the sentence. Its measures are those of
+   threads.ts: a row is 68 of its units side by side and 44 one above the other, sixteen to a rem. */
+.home .pick { border-radius: 1.4rem; }
+.home :not(pre) > code { font-size: .92em; }
+
+.head { display: grid; gap: var(--s-5); margin-bottom: clamp(2rem, 4.5vw, 3.75rem); }
+.head h2 { font-size: var(--fs-display-2); font-weight: 400; letter-spacing: -0.035em; line-height: 1.03; max-width: 19ch; }
+.head p { font-size: var(--fs-lead); line-height: 1.45; color: var(--ink-2); max-width: 35rem; }
+.on-wall .head p { color: var(--chalk-2); }
+@media (min-width: 1100px) {
+  .head:has(p) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--s-7); align-items: end; }
+}
+
+.opening { background: var(--wall); color: var(--chalk); padding-block: clamp(1.75rem, 3.4vw, 3rem) clamp(1.75rem, 3vw, 2.5rem); overflow: clip; view-transition-name: room; }
+.opening__title { font-size: clamp(2.35rem, 1.2rem + 3.6vw, 4.5rem); font-weight: 400; letter-spacing: -0.042em; line-height: 1; text-wrap: balance; }
+.opening__lead { display: grid; gap: var(--s-5); margin-top: clamp(1.1rem, 2vw, 1.75rem); }
+.opening__lead > p { font-size: var(--fs-lead); line-height: 1.45; color: var(--chalk-2); max-width: 41rem; }
+.opening__act { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; }
+@media (min-width: 1100px) { .opening__lead { grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: var(--s-7); } }
+
+/* ---------- the message at work ---------- */
+.weave { --row: 2.75rem; position: relative; display: grid; grid-template-columns: 4.25rem minmax(0, 1fr); margin-top: clamp(1.75rem, 3.4vw, 2.75rem); }
+.weave__class { display: grid; align-content: start; grid-column: 2; position: relative; z-index: 1; font: 500 clamp(1rem, .9rem + .4vw, 1.2rem)/1.2 var(--font-code); }
+.weave__out, .weave__end { height: var(--row); display: flex; align-items: center; width: fit-content; max-width: 100%; position: relative; white-space: pre; color: var(--chalk-2); }
+.weave__out { padding-left: 1.1rem; }
+.weave__out b, .weave__field input { font-weight: 500; color: var(--chalk); }
+.weave__out--value { padding-left: 2.2rem; }
+.weave__end { padding-left: 1.1rem; }
+.weave__field { margin-left: 1ch; min-width: 0; display: inline-flex; align-items: baseline; }
+.weave__field input { min-width: 1ch; max-width: 100%; box-sizing: content-box; padding: .3rem 0; background: transparent; border: 0; border-bottom: 2px solid var(--chalk-3); border-radius: 0; transition: border-color var(--t-state); }
+.weave__field input[readonly] { border-color: transparent; }
+.weave__field input:hover:not([readonly]) { border-color: var(--chalk); }
+
+/* the rings where a thread leaves the class and reaches the sentence */
+.weave__out::after, .says__file::before, .says__words > b::before { content: ""; position: absolute; left: -.5rem; top: 50%; width: 1rem; height: 1rem; margin-top: -.5rem; border-radius: 50%; background: var(--wall); border: 3px solid var(--pale); box-sizing: border-box; }
+.weave__out:first-child::after, .says__file::before { border-color: var(--chalk); }
+
+.weave__threads { position: absolute; left: 0; top: 0; width: 4.25rem; }
+.weave__threads svg { overflow: visible; }
+.weave__tall { height: calc(9.5 * var(--row)); }
+.weave__wide { display: none; }
+
+.weave__says { grid-column: 2; margin-top: calc(var(--row) * .5); position: relative; z-index: 1; }
+.js .says:not(.is-on) { display: none; }
+.says__file { position: relative; height: var(--row); display: flex; align-items: center; padding-left: 1.1rem; font: 500 var(--fs-fine)/1.2 var(--font-code); color: var(--chalk); }
+.says__words { font: 400 clamp(1.25rem, 8vw - .35rem, 2.4rem)/1 var(--font-display); letter-spacing: -0.03em; }
+.says__words > * { position: relative; height: var(--row); display: flex; align-items: center; padding-left: 1.1rem; font-weight: 400; white-space: nowrap; color: var(--chalk-2); }
+.says__words > b { color: var(--chalk); }
+.says__template { min-height: 3.2em; margin-top: .6rem; padding-left: 1.1rem; font-size: var(--fs-fine); line-height: 1.5; color: var(--chalk-2); overflow-wrap: anywhere; }
+html:not(.js) .says:not(.is-on) { margin-top: var(--s-5); }
+html:not(.js) .says:not(.is-on) .says__words { padding-left: 1.1rem; }
+html:not(.js) .says:not(.is-on) .says__words > * { display: inline; padding: 0; white-space: normal; }
+html:not(.js) .says:not(.is-on) :is(.says__file, .says__words > b)::before { display: none; }
+
+@media (min-width: 1000px) {
+  .weave { --row: 4.25rem; grid-template-columns: 22.5rem minmax(6rem, 1fr) minmax(0, auto); }
+  .weave__class { grid-column: 1; }
+  .weave__out { background: var(--wall); padding: 0 1.9rem 0 0; height: 2rem; margin-block: calc((var(--row) - 2rem) / 2); }
+  .weave__out--value { padding-left: 2ch; }
+  .weave__end { padding: 0; }
+  .weave__out::after { left: auto; right: 0; }
+  .weave__out::after, .says__file::before, .says__words > b::before { width: 1.35rem; height: 1.35rem; margin-top: -.675rem; border-width: 4px; }
+  .weave__threads { position: relative; grid-column: 2; grid-row: 1; width: auto; clip-path: inset(-2rem -.2rem -2rem -22.5rem); }
+  .weave__wide { display: block; width: 100%; height: calc(5 * var(--row)); }
+  .weave__tall { display: none; }
+  .weave__says { grid-column: 3; grid-row: 1; margin: 0; width: clamp(26rem, 41vw, 36rem); }
+  .says__file::before, .says__words > b::before { left: -.2rem; }
+  .says__file, .says__words > *, .says__template { padding-left: 1.75rem; }
+  html:not(.js) .says:not(.is-on) .says__words { padding-left: 1.75rem; }
+  .says__file { font-size: var(--fs-small); }
+  .says__words { font-size: clamp(2.3rem, 3.9vw, 3.6rem); letter-spacing: -0.035em; }
+  .says__template { min-height: 1.5em; }
+}
+
+.opening__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-4) var(--s-6); margin-top: clamp(1rem, 2vw, 1.5rem); font-size: var(--fs-small); color: var(--chalk-2); }
+.opening__choose { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.1rem; }
+.opening__meta { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; }
+.opening__meta a { display: inline-flex; align-items: center; gap: .25rem; color: var(--chalk); }
+@media (max-width: 599px) { .opening .pick button { padding-inline: .55rem; font-size: var(--fs-fine); } }
+html:not(.js) .opening__choose { display: none; }

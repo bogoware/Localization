@@ -23,6 +23,7 @@ Localization/
 ├── tests/Bogoware.Localization.AspNetCore.Tests/ # Integration tests (WebApplicationFactory)
 ├── samples/Bogoware.Localization.Sample.Api/     # Sample Minimal API (also integration test host)
 ├── website/                                # Docs site: Astro 7 + Starlight 0.43 on the MrBogomips site harness
+│   └── src/components/home/                # The landing page, one component per section, English and Italian
 ├── scripts/                                # generate-api-docs.sh, prepare-api-docs.js, sync-readme.js
 ├── .github/workflows/                      # build.yml, publish.yml, docs.yml
 ├── Directory.Build.props                   # Multi-target, nullable, implicit usings, XML docs
@@ -70,9 +71,11 @@ Localization/
 - **`build.yml`**: CI on push/PR to `rel/*` — restore → build → test (both TFMs)
 - **`publish.yml`**: On `v*` tag or GitHub Release — build → test → pack → Meziantou validate → NuGet push (pwsh shell, version from git tag)
 - **`docs.yml`**: On `rel/prod` push, release, or manual — .NET 8 + 10, Node 24 + pnpm 11 → `dotnet tool restore` → `scripts/generate-api-docs.sh` → changelog sync → `pnpm install --frozen-lockfile` → build (with the harness's static checks) → browser checks → GitHub Pages deploy
-- Docs site: `https://bogoware.github.io/Localization/` — `defineSiteConfig("localization", …)` from `@mrbogomips/theme`; the URL, base path, languages, mark and inks come from the `localization` entry of the harness's site registry (in `@mrbogomips/seo`)
-- Harness packages (`@mrbogomips/theme`, `@mrbogomips/seo` and their dependencies) are private: they are installed from the tarballs committed in `website/.local-packages/`, never from GitHub Packages; `website/pnpm-workspace.yaml` says how to update them
+- Docs site: `https://bogoware.github.io/Localization/` — `defineSiteConfig("localization", …)` from `@mrbogomips/theme`; the URL, base path, languages, repository and hue come from the `localization` entry of the harness's site registry (in `@mrbogomips/seo`)
+- Harness packages (`@mrbogomips/theme`, `@mrbogomips/components`, `@mrbogomips/seo`, `@mrbogomips/tokens`) are private: they are installed from the tarballs committed in `website/.local-packages/`, never from GitHub Packages; `website/pnpm-workspace.yaml` says how to update them
 - Docs build: `cd website && pnpm install && pnpm build` (`astro build --force`; the build fails on any static check problem). Then `pnpm check:browser` (needs `pnpm exec playwright install chromium` once) and `pnpm check:previews`
+- Landing page: `src/content/docs/index.mdx` and `it/index.mdx` only render `Home.astro` from `website/src/components/home/`. Its words are in `text.ts` (both languages), its samples and sentences in `messages.ts`: they were printed by the released library and by the compiler, so run them again before changing them. The threads and the stairs are computed in `threads.ts` and `stairs.ts`, in the units that `opening.css` and `answers.css` use. All the content is in the HTML without JavaScript; `play.ts` and `play-stairs.ts` only add the interaction
+- Diagrams in the pages are `mermaid` fences with an `accTitle`; no ASCII drawings
 - Bilingual: English at the root, Italian under `/it/` (landing and installation translated; the other Italian routes are fallbacks with a notice). No redirect per language
 - Page titles: 15–45 characters, since the site renders them as `<title> · Localization` and the checks want 30–60 (landing pages: `Localization — <valueProposition>` from `astro.config.mjs`); keep the short name in `sidebar.label`. Descriptions: 70–160 characters
 - Internal links: root-relative with a trailing slash (`/Localization/guides/json-templates/`); code blocks always name a language (`text` for plain text)

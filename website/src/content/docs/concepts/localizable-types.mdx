@@ -21,7 +21,7 @@ public class InsufficientFundsError(decimal amount, decimal balance) : ILocaliza
 }
 ```
 
-The type's public properties are used as placeholders in localization templates. The template key is the type's `FullName` (namespace + class name).
+The type's public properties are used as placeholders in localization templates, except a property named `Message`, which is left out. The template key is the type's `FullName` (namespace + class name).
 
 ## Template Mapping
 
@@ -36,6 +36,8 @@ Given the type `MyApp.Errors.InsufficientFundsError`, the registry looks up the 
 
 **Output:** `"Cannot withdraw 150.00: balance is only 42.50"`
 
+Values are written with `ToString()`: numbers and dates follow `CultureInfo.CurrentCulture`, not the culture passed to the formatter.
+
 ## Self-Providing Localization
 
 A type can also implement `ILocalizationProvider` to provide its own localized string, bypassing the registry entirely:
@@ -43,9 +45,9 @@ A type can also implement `ILocalizationProvider` to provide its own localized s
 ```csharp
 public class CustomError : ILocalizable, ILocalizationProvider
 {
-    public string Localize(CultureInfo culture)
+    public string Localize(CultureInfo? culture = null)
     {
-        return culture.Name switch
+        return culture?.Name switch
         {
             "it-IT" => "Errore personalizzato",
             _ => "Custom error"

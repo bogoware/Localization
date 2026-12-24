@@ -1,0 +1,49 @@
+---
+// Who answers: the four places a sentence can come from, the registry's three cultures among them, as one flight of stairs.
+// The reader switches the steps on and off, and the line goes out from the first that has something to say.
+import { GHOST, path, stop } from '@mrbogomips/components/line/drawing';
+import { STEPS, type Lang } from './messages';
+import { ringOf, STAIRS, wayTo } from './stairs';
+import { HOME } from './text';
+
+interface Props {
+  lang: Lang;
+}
+
+const t = HOME[Astro.props.lang].answers;
+const last = STEPS.length - 1;
+const answering = STEPS.findIndex(({ on }) => on);
+const drawings = STAIRS.map((stairs) => {
+  const rings = STEPS.map((_, step) => stop(...ringOf(stairs, step), stairs.weight * 1.4)).join('');
+  const [x, y] = ringOf(stairs, answering);
+  return {
+    ...stairs,
+    body: path(wayTo(stairs, last), GHOST) + path(wayTo(stairs, answering), 'ln', 'data-way') + rings + `<circle class="dot" data-dot cx="${x}" cy="${y}" r="${stairs.weight * 1.5}"/>`,
+  };
+});
+---
+
+<section class="answers on-wall" id="answers" aria-labelledby="h-answers">
+  <div class="wrap">
+    <header class="head"><h2 id="h-answers">{t.title}</h2><p>{t.lead}</p></header>
+    <p class="answers__try">{t.try}</p>
+    <div class="stairs" data-stairs data-status={t.status}>
+      <div class="stairs__line" role="img" aria-label={t.scene}>
+        {drawings.map(({ name, tread, rise, weight, body }) => <svg class={`fig stairs__${name}`} data-stairs-shape={name} viewBox={`0 0 ${tread * STEPS.length} ${rise * STEPS.length}`} style={`--fw:${weight}`} aria-hidden="true" set:html={body} />)}
+      </div>
+      <ol class="stairs__steps">
+        {STEPS.map(({ where, answer, lang, on }, i) => (
+          <li class:list={['step', i === answering && 'is-answer', !on && 'is-off']} style={`--i:${i}`} data-step>
+            <div class="step__who">
+              <p class="step__name" id={`step-${i}`}>{t.steps[i]}</p>
+              <p class="step__where">{where ? <code translate="no">{where}</code> : t.always}</p>
+            </div>
+            <p class="step__says" lang={lang} translate="no">{answer}</p>
+            {i < last && <button class="switch" type="button" role="switch" aria-checked={String(on)} aria-labelledby={`step-${i}`} data-switch={i}><span></span></button>}
+          </li>
+        ))}
+      </ol>
+      <p class="vh" aria-live="polite" data-answer data-parity-ignore></p>
+    </div>
+  </div>
+</section>

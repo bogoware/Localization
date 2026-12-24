@@ -1,0 +1,47 @@
+---
+// Why a class: the same slip made twice. With a string key it goes through the build and reaches the customer; with a class
+// it stops at the build.
+import { SLIPS, type Lang } from './messages';
+import { HOME } from './text';
+
+interface Props {
+  lang: Lang;
+}
+
+const t = HOME[Astro.props.lang].slips;
+---
+
+<section class="slips" id="slips" aria-labelledby="h-slips" data-slips>
+  <div class="wrap">
+    <header class="head"><h2 id="h-slips">{t.title}</h2><p>{t.lead}</p></header>
+    <div class="slips__choose pick" role="group" aria-label={t.choose} data-parity-ignore>
+      {SLIPS.map(({ id }, i) => <button type="button" data-slip={id} aria-pressed={String(i === 0)}>{t.names[id]}</button>)}
+    </div>
+    <div aria-live="polite">
+      {SLIPS.map(({ id, withKey, withClass, error, read }, i) => (
+        <div class:list={['slip', i === 0 && 'is-on']} data-parity-panel data-panel={id}>
+          <h3 class="slip__name" id={`slip-${id}`}>{t.names[id]}</h3>
+          <div class="slip__pair">
+            <div class="fate">
+              <p class="fate__who">{t.withKey}</p>
+              <p class="fate__code" translate="no"><code>{withKey}</code></p>
+              <dl class="fate__way">
+                <div class="fate__stop"><dt>{t.build}</dt><dd>{t.passes}</dd></div>
+                <div class="fate__stop fate__stop--end" data-arrives><dt>{t.reader}</dt><dd class="fate__big">{read ? <q lang="en">{read}</q> : t.crash}</dd></div>
+              </dl>
+            </div>
+            <div class="fate">
+              <p class="fate__who">{t.withClass}</p>
+              <p class="fate__code" translate="no"><code>{withClass}</code></p>
+              <dl class="fate__way">
+                <div class="fate__stop fate__stop--halt" data-arrives><dt>{t.build}</dt><dd lang="en" translate="no"><code>{error}</code></dd></div>
+                <div class="fate__stop fate__stop--end fate__stop--never"><dt>{t.reader}</dt><dd class="fate__big">{t.never}</dd></div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+    <p class="slips__fine" set:html={t.fineHtml} />
+  </div>
+</section>

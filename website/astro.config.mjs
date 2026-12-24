@@ -1,23 +1,22 @@
-// The Localization docs site on the MrBogomips site harness. The URL, base path, languages, mark and
-// inks come from the site's entry ("localization") in the governed-site registry of @mrbogomips/seo;
-// the site adds its value proposition (the landing pages' title), title, sidebar and links.
+// The Localization docs site on the MrBogomips site harness. The URL, base path, languages, repository and hue come from
+// the site's entry ("localization") in the governed-site registry of @mrbogomips/seo; the site adds its value proposition
+// (the landing pages' title), title, header links and sidebar.
 import { defineSiteConfig } from '@mrbogomips/theme';
 
 export default defineSiteConfig('localization', {
   zoomImages: true,
   valueProposition: {
-    en: 'FQDN-keyed localization for .NET',
-    it: 'Localizzazione per .NET con chiavi FQDN',
+    en: 'Typed messages, read in any language',
+    it: 'Messaggi tipizzati, letti in ogni lingua',
+  },
+  navigation: {
+    en: [{ label: 'API reference', path: 'api/' }, { label: 'Changelog', path: 'changelog/' }],
+    it: [{ label: 'Riferimento API', path: 'api/' }, { label: 'Changelog', path: 'changelog/' }],
   },
   starlight: {
     title: 'Localization',
-    social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/bogoware/Localization' }],
-    editLink: {
-      baseUrl: 'https://github.com/bogoware/Localization/edit/rel/prod/website/',
-    },
     sidebar: [
       { label: 'Introduction', translations: { it: 'Introduzione' }, slug: '' },
-      { label: 'Changelog', translations: { it: 'Changelog (in inglese)' }, slug: 'changelog' },
       {
         label: 'Getting Started',
         translations: { it: 'Per iniziare' },
@@ -38,6 +37,7 @@ export default defineSiteConfig('localization', {
         translations: { it: 'Riferimento API (in inglese)' },
         items: [{ autogenerate: { directory: 'api' } }],
       },
+      { label: 'Changelog', translations: { it: 'Changelog (in inglese)' }, slug: 'changelog' },
     ],
   },
 });

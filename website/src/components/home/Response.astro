@@ -1,0 +1,45 @@
+---
+// The messages in an API: the request comes in with its language, the endpoint returns messages, the response carries sentences.
+import Command from '@mrbogomips/components/line/Command.astro';
+import Code from '@mrbogomips/theme/line/Code.astro';
+import { INSTALL_ASPNETCORE } from './links';
+import { ENDPOINT, RESPONSES, type Lang } from './messages';
+import { HOME } from './text';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = HOME[lang].response;
+const first = lang === 'it' ? 'it-IT' : 'en-US';
+---
+
+<section class="reply" id="response" aria-labelledby="h-response" data-reply>
+  <div class="wrap">
+    <header class="head"><h2 id="h-response">{t.title}</h2><p set:html={t.leadHtml} /></header>
+    <div class="reply__way">
+      <span class="dot-html" aria-hidden="true" data-reply-dot></span>
+      <div class="reply__stop reply__stop--in">
+        <h3 id="response-request">{t.request}</h3>
+        <p class="reply__request" translate="no"><code>POST /api/orders</code></p>
+        {RESPONSES.map(({ culture }) => <p class:list={['reply__request', culture === first && 'is-on']} data-parity-panel data-for={culture} translate="no"><code>Accept-Language: {culture}</code></p>)}
+        <div class="pick" role="group" aria-label={t.choose} data-parity-ignore>
+          {RESPONSES.map(({ culture }) => <button type="button" data-ask={culture} aria-pressed={String(culture === first)}>{culture}</button>)}
+        </div>
+      </div>
+      <div class="reply__stop">
+        <h3 id="response-endpoint">{t.endpoint}</h3>
+        <Code code={ENDPOINT} language="csharp" lang={lang} />
+      </div>
+      <div class="reply__stop reply__stop--out">
+        <h3 id="response-answer">{t.response}</h3>
+        <div aria-live="polite">
+          {RESPONSES.map(({ culture, json }) => <div class:list={['reply__json', culture === first && 'is-on']} data-parity-panel data-for={culture}><Code code={json} language="json" lang={lang} /></div>)}
+        </div>
+        <p class="reply__note">{t.note}</p>
+      </div>
+    </div>
+    <div class="reply__package"><Command lang={lang} command={INSTALL_ASPNETCORE} /></div>
+  </div>
+</section>

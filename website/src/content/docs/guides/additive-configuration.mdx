@@ -15,15 +15,21 @@ This lets libraries ship their own default templates while still allowing the ho
 
 ## How It Works
 
-```text
-Call 1 -> delegate A --+
-Call 2 -> delegate B --+--> single JsonLocalizationRegistryBuilder --> ILocalizationRegistry
-Call 3 -> delegate C --+
+```mermaid
+flowchart TD
+  accTitle: Several calls, one registry
+  accDescr: Each call to AddLocalization registers a delegate. One builder runs the delegates in the order of the calls and builds the only registry.
+  c1[call 1] --> builder[one builder]
+  c2[call 2] --> builder
+  c3[call 3] --> builder
+  builder --> registry[ILocalizationRegistry]
+%% ink1: registry
+%% ink2: c1 c2 c3
 ```
 
-1. The first `AddLocalization` call creates an internal `LocalizationRegistryConfigurator` and registers the `ILocalizationRegistry` / `ILocalizationFormatter` singletons once.
-2. Each subsequent call finds the existing configurator and adds its delegate.
-3. At resolution time, a single `JsonLocalizationRegistryBuilder` runs all delegates in order and calls `Build()`.
+1. Each `AddLocalization` call registers its delegate in the DI container.
+2. The `ILocalizationRegistry` and `ILocalizationFormatter` singletons are registered once, by the first call.
+3. When the registry is first resolved, a single `JsonLocalizationRegistryBuilder` runs all the delegates in the order of the calls and builds it.
 
 Because delegates execute in registration order, later calls override earlier ones when the same FQDN key and culture collide.
 
@@ -136,7 +142,7 @@ When a template key is overridden, the library emits a **Warning**-level log ent
 
 ```text
 warn: Bogoware.Localization.JsonLocalizationRegistryBuilder
-      Template override: key 'Acme.Orders.OrderNotFound' for culture '' replaced (source: assembly:MyApp:error-messages.json)
+      Template override: key 'Acme.Orders.OrderNotFound' for culture '' replaced (source: assembly:MyApp:MyApp.Resources.error-messages.json)
 ```
 
 ### Structured Log Fields

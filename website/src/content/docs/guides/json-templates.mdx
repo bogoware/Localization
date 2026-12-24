@@ -46,7 +46,7 @@ public class TransferError(string from, string to, decimal amount) : ILocalizabl
 The library uses `Type.FullName` as the template key. For **generic types**, .NET produces verbose, assembly-qualified names that include backtick notation and full type argument details:
 
 ```text
-MyApp.GenericResult`1[[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]
+MyApp.Page`1[[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]
 ```
 
 This means using generic types as JSON template keys is technically possible but impractical — the key is long, brittle (tied to runtime version), and hard to maintain.
@@ -57,14 +57,14 @@ This means using generic types as JSON template keys is technically possible but
 
 ```csharp
 // Both sides resolve the same FQDN key automatically
-builder.Add<Result<OrderError>>("Order failed: {Message} (code {Code})");
+builder.Add<Page<Order>>("Page {Number} of {Count}");
 ```
 
 ### JSON Templates (Not Recommended)
 
 For JSON-based localization, generic types require the exact `Type.FullName` string as the key, which is unwieldy and fragile. Instead, prefer one of these alternatives:
 
-- **Use concrete (non-generic) wrapper types** — e.g. `OrderResult` instead of `Result<Order>`
+- **Use concrete (non-generic) wrapper types** — e.g. `OrderPage` instead of `Page<Order>`
 - **Implement `ILocalizationProvider` on the type itself** (self-provider) for full control over localization
 - **Register an `ILocalizationProvider<T>` via DI** for external formatting logic
 
@@ -112,7 +112,7 @@ A single JSONC file can use comments as section headers to keep related template
 ```
 
 <Aside type="tip" title="Editor support">
-If your editor doesn't highlight comments in `.json` files, rename the file to `.jsonc` or set the file association to "JSON with Comments" in your editor settings. The library reads both extensions identically.
+If your editor marks comments in `.json` files as errors, associate the files with "JSON with Comments" in its settings. Keep the `.json` extension: the assembly scan only finds resources whose name ends in `.json`. A `.jsonc` file can still be loaded with `AddFromFile`.
 </Aside>
 
 ## Organizing Templates
@@ -181,7 +181,7 @@ If your editor doesn't highlight comments in `.json` files, rename the file to `
       - localized-messages.de-DE.json German
     </FileTree>
 
-    The culture fallback chain is: **exact culture → parent culture → invariant culture**. For example, a request for `it-IT` will try `it-IT`, then `it`, then invariant.
+    The culture fallback chain is: **exact culture → parent culture → invariant culture**. For example, a request for `it-IT` will try `it-IT`, then `it`, then invariant. See [Culture Fallback](/Localization/concepts/culture-fallback/).
   </TabItem>
   <TabItem label="By Assembly">
     For multi-project solutions, each assembly can own its own templates. Register them individually or scan by prefix:
