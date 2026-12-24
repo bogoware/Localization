@@ -47,7 +47,7 @@ string Format(ILocalizable value, CultureInfo culture)
 The localizable instance to format.
 
 `culture` [CultureInfo](https://docs.microsoft.com/en-us/dotnet/api/system.globalization.cultureinfo)<br>
-The target culture. When , defaults to [CultureInfo.CurrentUICulture](https://docs.microsoft.com/en-us/dotnet/api/system.globalization.cultureinfo.currentuiculture).
+The target culture. When `null`, defaults to [CultureInfo.CurrentUICulture](https://docs.microsoft.com/en-us/dotnet/api/system.globalization.cultureinfo.currentuiculture).
 
 #### Returns
 
@@ -75,7 +75,7 @@ The type of value to format.
 The value to format.
 
 `culture` [CultureInfo](https://docs.microsoft.com/en-us/dotnet/api/system.globalization.cultureinfo)<br>
-The target culture. When , defaults to [CultureInfo.CurrentUICulture](https://docs.microsoft.com/en-us/dotnet/api/system.globalization.cultureinfo.currentuiculture).
+The target culture. When `null`, defaults to [CultureInfo.CurrentUICulture](https://docs.microsoft.com/en-us/dotnet/api/system.globalization.cultureinfo.currentuiculture).
 
 #### Returns
 

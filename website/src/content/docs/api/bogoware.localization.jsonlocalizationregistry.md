@@ -79,13 +79,13 @@ The fully qualified type name used as the template key.
 The desired culture for the lookup.
 
 `template` [String&](https://docs.microsoft.com/en-us/dotnet/api/system.string&)<br>
-When this method returns , contains the resolved template.
- When , set to .
+When this method returns `true`, contains the resolved template.
+ When `false`, set to `null`.
 
 #### Returns
 
 [Boolean](https://docs.microsoft.com/en-us/dotnet/api/system.boolean)<br>
-if a matching template was found; otherwise .
+`true` if a matching template was found; otherwise `false`.
 
 **Remarks:**
 

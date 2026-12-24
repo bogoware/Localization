@@ -60,7 +60,7 @@ This is the highest priority in the [provider resolution chain](/Localization/co
 
 ## JSON Serialization
 
-`ILocalizable` types are automatically localized during JSON serialization when using Auto mode (the default). Instead of being serialized as objects with their public properties, they are converted to localized strings via the formatter. See the [JSON Serialization guide](/Localization/guides/json-serialization/) for setup and configuration options.
+In Auto mode (the default), the properties of an `ILocalizable` type are localized during JSON serialization: each is written as a localized string, instead of an object with its public properties. A message serialized on its own, as the root value, stays an object: put it in a property. See the [JSON Serialization guide](/Localization/guides/json-serialization/) for setup and configuration options.
 
 ## Related
 

@@ -171,7 +171,16 @@ In ASP.NET, leave `culture` as `null` (the default) so that request-level cultur
 For ASP.NET Core applications, use the dedicated `Bogoware.Localization.AspNetCore` package which configures everything automatically — per-request culture resolution, JSON serialization, and ProblemDetails localization:
 
 ```csharp
-builder.Services.AddBogowareLocalization(typeof(Program).Assembly);
+builder.Services.AddBogowareLocalization(
+    registry: b => b.AddFromAssembly(typeof(Program).Assembly),
+    middleware: options =>
+    {
+        options.DefaultCulture = new CultureInfo("en-US");
+        options.SupportedCultures.AddRange([
+            new CultureInfo("en-US"),
+            new CultureInfo("it-IT"),
+        ]);
+    });
 
 var app = builder.Build();
 app.UseBogowareLocalization();
@@ -182,7 +191,7 @@ See the [ASP.NET Core Integration](/Localization/guides/aspnetcore-integration/)
 ## Important Notes
 
 - Serialization is **write-only** — deserializing a localized JSON back into the original DTO will throw a `LocalizationSerializationException`, since the localized string cannot be reversed into a typed object.
-- With the default options, `JsonSerializer` escapes the apostrophes of a sentence as `\u0027`; the JSON is equivalent. The responses of ASP.NET Core are not affected.
+- With the default options, `JsonSerializer` escapes the apostrophes of a sentence as `\u0027`; the JSON is equivalent. The responses of ASP.NET Core are not affected, unless [response buffering](/Localization/guides/aspnetcore-integration/#response-buffering-advanced) is enabled: it escapes apostrophes and accented letters.
 - Null `ILocalizable` properties serialize as JSON `null`.
 - See [localizable types](/Localization/concepts/localizable-types/) for how to define types that participate in localization, and the [provider chain](/Localization/concepts/provider-chain/) for the full resolution order.
 

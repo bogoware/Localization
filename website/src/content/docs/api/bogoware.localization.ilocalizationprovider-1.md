@@ -49,11 +49,12 @@ string Localize(T value, CultureInfo culture)
 The instance to localize.
 
 `culture` [CultureInfo](https://docs.microsoft.com/en-us/dotnet/api/system.globalization.cultureinfo)<br>
-The target culture. When , defaults to
+The target culture. When `null`, defaults to
  [CultureInfo.CurrentUICulture](https://docs.microsoft.com/en-us/dotnet/api/system.globalization.cultureinfo.currentuiculture) at the discretion of the implementor.
 
 #### Returns
 
 [String](https://docs.microsoft.com/en-us/dotnet/api/system.string)<br>
-A culture-aware human-readable string for `value`, or  to leave the
- answer to the next step of the resolution chain.
+A culture-aware human-readable string for `value`, or `null` to leave the
+ answer to the next step of the resolution chain. With nullable reference types enabled, write
+ `return null!;`.

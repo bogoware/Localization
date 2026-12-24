@@ -37,7 +37,7 @@ string Localize(CultureInfo culture)
 #### Parameters
 
 `culture` [CultureInfo](https://docs.microsoft.com/en-us/dotnet/api/system.globalization.cultureinfo)<br>
-The target culture. When , defaults to
+The target culture. When `null`, defaults to
  [CultureInfo.CurrentUICulture](https://docs.microsoft.com/en-us/dotnet/api/system.globalization.cultureinfo.currentuiculture) at the discretion of the implementor.
 
 #### Returns

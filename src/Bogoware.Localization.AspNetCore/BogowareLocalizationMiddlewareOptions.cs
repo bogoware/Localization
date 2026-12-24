@@ -16,7 +16,8 @@ public sealed class BogowareLocalizationMiddlewareOptions
 
     /// <summary>
     /// The default culture used when no culture can be determined from the request.
-    /// Defaults to <see cref="CultureInfo.InvariantCulture"/>.
+    /// Defaults to <see cref="CultureInfo.InvariantCulture"/>; with that value and no <see cref="SupportedCultures"/>,
+    /// the requests get the culture of the server process.
     /// </summary>
     public CultureInfo DefaultCulture { get; set; } = CultureInfo.InvariantCulture;
 
@@ -43,8 +44,8 @@ public sealed class BogowareLocalizationMiddlewareOptions
 
     /// <summary>
     /// When <see langword="true"/>, enables the response-buffering middleware (Layer 2)
-    /// that buffers each JSON response, parses it and writes it again. It works on JSON already written, so it
-    /// does not localize a message that an endpoint has written as an object.
+    /// that buffers each response of the included paths and, when it is <c>application/json</c>, parses it and
+    /// writes it again. It works on JSON already written, so it does not localize a message that an endpoint has written as an object.
     /// Defaults to <see langword="false"/>. Most applications do not need this.
     /// </summary>
     public bool EnableResponseBuffering { get; set; }

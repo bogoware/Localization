@@ -25,7 +25,7 @@ flowchart TD
 
 **Layer 1 (primary):** `JsonSerializerOptions` is configured at startup with `culture: null`. All JSON serialization automatically localizes `ILocalizable` properties using `CultureInfo.CurrentUICulture` at serialize time.
 
-**Layer 2 (opt-in):** A middleware that buffers the JSON responses and writes them again. Most applications do not need it: see [Response Buffering](#response-buffering-advanced).
+**Layer 2 (opt-in):** A middleware that buffers the responses and writes the JSON ones again. Most applications do not need it: see [Response Buffering](#response-buffering-advanced).
 
 ## Installation
 
@@ -61,7 +61,7 @@ dotnet add package Bogoware.Localization.AspNetCore
    ```
 
    <Aside type="note">
-   A culture that is not in `SupportedCultures` is ignored, and the request gets `DefaultCulture`. The shorter `AddBogowareLocalization(typeof(Program).Assembly)` leaves the list empty.
+   A culture that is not in `SupportedCultures` is ignored, and the request gets `DefaultCulture`. The shorter `AddBogowareLocalization(typeof(Program).Assembly)` leaves the list empty: every request then gets the culture of the server process.
    </Aside>
 
 2. **Define endpoints with localizable responses**
@@ -94,7 +94,7 @@ dotnet add package Bogoware.Localization.AspNetCore
 | Property | Type | Default | Description |
 |----------|------|---------|-------------|
 | `SerializationMode` | `LocalizationSerializationMode` | `Auto` | Controls which properties get localized (see [JSON Serialization](/Localization/guides/json-serialization/#serialization-modes)) |
-| `DefaultCulture` | `CultureInfo` | `InvariantCulture` | Fallback culture when no culture is determined from the request |
+| `DefaultCulture` | `CultureInfo` | `InvariantCulture` | Fallback culture when no culture is determined from the request. When it is the invariant culture and `SupportedCultures` is empty, the culture of the server process is used |
 | `SupportedCultures` | `List<CultureInfo>` | `[]` | Cultures the application supports. Used to configure `RequestLocalizationOptions` |
 | `LocalizeProblemDetails` | `bool` | `true` | Localize `ILocalizable` values in `ProblemDetails.Extensions` |
 | `EnableDiagnostics` | `bool` | `false` | Enable OpenTelemetry-compatible `ActivitySource` spans |
@@ -251,7 +251,7 @@ The first is emitted for each request: its source is the name of the culture pro
 
 ## Response Buffering (Advanced)
 
-Layer 2 buffers each JSON response, parses it and writes it again. The messages are already JSON by then: one that an endpoint has written as an object stays an object. Localization is the work of Layer 1.
+Layer 2 holds in memory each response of the included paths, downloads and streams too. When the content type is `application/json`, it parses the response and writes it again, with apostrophes and accented letters escaped (`\u0027`); the others are left as they are. The messages are already JSON by then: one that an endpoint has written as an object stays an object. Localization is the work of Layer 1.
 
 ```csharp
 options.EnableResponseBuffering = true;
