@@ -72,8 +72,8 @@ export interface Step {
 export const STEPS: readonly Step[] = [
   { where: 'FileShared : ILocalizationProvider', answer: 'Ada → budget.xlsx', lang: 'it', on: false },
   { where: 'ILocalizationProvider<FileShared>', answer: 'Ada (Vendite) ha condiviso budget.xlsx', lang: 'it', on: false },
-  { where: fileOf('it-CH'), answer: 'Ada ha condiviso budget.xlsx con Lei', lang: 'it', on: false },
-  { where: fileOf('it'), answer: 'Ada ha condiviso budget.xlsx con te', lang: 'it', on: true },
+  { where: fileOf('it-CH'), answer: 'budget.xlsx è stato condiviso con Lei da Ada', lang: 'it', on: false },
+  { where: fileOf('it'), answer: 'budget.xlsx è stato condiviso con te da Ada', lang: 'it', on: true },
   { where: fileOf(''), answer: 'Ada shared budget.xlsx with you', lang: 'en', on: true },
   { answer: 'FileShared(Sender=Ada, File=budget.xlsx)', lang: 'en', on: true },
 ];

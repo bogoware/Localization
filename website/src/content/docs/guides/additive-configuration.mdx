@@ -16,7 +16,7 @@ This lets libraries ship their own default templates while still allowing the ho
 ## How It Works
 
 ```mermaid
-flowchart LR
+flowchart TD
   accTitle: Several calls, one registry
   accDescr: Each call to AddLocalization registers a delegate. One builder runs the delegates in the order of the calls and builds the only registry.
   c1[call 1] --> builder[one builder]

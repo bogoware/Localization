@@ -99,7 +99,7 @@ const en: HomeText = {
     endpoint: 'The endpoint',
     response: 'The response',
     choose: 'Language of the request',
-    note: 'The response also has the type and traceId of every ProblemDetails, left out here.',
+    note: 'The application lists the cultures it supports once, at startup: without the list, every reader gets the default one. The type and traceId of ProblemDetails are left out here.',
   },
   start: {
     title: 'A class, a line for each language, one call',
@@ -166,7 +166,7 @@ const it: HomeText = {
     endpoint: 'L’endpoint',
     response: 'La risposta',
     choose: 'Lingua della richiesta',
-    note: 'La risposta contiene anche type e traceId, come ogni ProblemDetails: qui sono omessi.',
+    note: 'L’applicazione elenca una volta sola, all’avvio, le culture supportate: senza l’elenco ognuno riceve quella predefinita. I campi type e traceId di ProblemDetails qui sono omessi.',
   },
   start: {
     title: 'Una classe, una riga per lingua, una chiamata',

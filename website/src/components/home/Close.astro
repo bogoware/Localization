@@ -22,7 +22,7 @@ const t = HOME[lang].close;
       <p>{t.text}</p>
       <p class="close__links">
         <a class="btn btn--chalk" href={urlOf(lang === 'it' ? 'it/getting-started/installation/' : 'getting-started/installation/')}>{t.install}<Fragment set:html={ARROW} /></a>
-        <a class="btn btn--chalkline" href={urlOf('api/')}>{t.api}</a>
+        <a class="btn btn--chalkline" href={urlOf(lang === 'it' ? 'it/api/' : 'api/')}>{t.api}</a>
       </p>
     </div>
   </div>
