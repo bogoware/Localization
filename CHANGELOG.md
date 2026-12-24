@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- The same `ILocalizable` instance in two properties of a message no longer throws the "Circular reference" `LocalizationFormattingException`; real cycles still do
+- A value whose text looks like a placeholder (for example `{File}`) is written as it is, instead of being replaced by the property of that name. A property that the template does not mention is no longer read
+
 ## [0.5.0] - 2026-03-09
 
 ### Added
