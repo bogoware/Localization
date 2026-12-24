@@ -1,12 +1,12 @@
 ---
 title: Installare Bogoware.Localization
-description: Installa Bogoware.Localization da NuGet e configuralo nei tuoi progetti .NET 8 o .NET 10, con i template JSON e la dependency injection.
+description: Installazione di Bogoware.Localization da NuGet e configurazione in un progetto .NET 8 o .NET 10, con i template JSON e la dependency injection.
 sidebar:
   label: Installazione
   order: 1
 ---
 
-import { Tabs, TabItem, Steps, LinkCard } from '@astrojs/starlight/components';
+import { Tabs, TabItem, Steps, Aside, LinkCard } from '@astrojs/starlight/components';
 
 ## Requisiti
 
@@ -38,31 +38,45 @@ Bogoware.Localization ha poche dipendenze:
 
 <Steps>
 
-1. **Crea i tipi localizzabili**
+1. **Creare i tipi localizzabili**
 
-   Definisci i tipi che implementano l'interfaccia marcatore `ILocalizable`:
+   Un tipo localizzabile implementa l'interfaccia marcatore `ILocalizable`:
 
    ```csharp
    using Bogoware.Localization;
 
-   public class ValidationError(string fieldName, string message) : ILocalizable
+   namespace MyApp.Errors;
+
+   public class ValidationError(string fieldName, string reason) : ILocalizable
    {
        public string FieldName { get; } = fieldName;
-       public string Message { get; } = message;
+       public string Reason { get; } = reason;
    }
    ```
 
-2. **Aggiungi i file dei template JSON**
+   <Aside type="note">
+   Una proprietà di nome `Message` non viene mai usata come segnaposto: va scelto un altro nome.
+   </Aside>
 
-   Crea i file JSON con i template localizzati e includili come risorse incorporate:
+2. **Aggiungere i file dei template JSON**
 
-   ```json
+   La chiave è il nome completo del tipo e i segnaposto sono le sue proprietà:
+
+   ```json title="Resources/localized-messages.json"
    {
-     "MyApp.Errors.ValidationError": "Field '{FieldName}': {Message}"
+     "MyApp.Errors.ValidationError": "Field '{FieldName}': {Reason}"
    }
    ```
 
-3. **Registra i servizi nella DI**
+   I file si incorporano nell'assembly:
+
+   ```xml title="MyApp.csproj"
+   <ItemGroup>
+     <EmbeddedResource Include="Resources\**\*.json" WithCulture="false" />
+   </ItemGroup>
+   ```
+
+3. **Registrare i servizi nella DI**
 
    ```csharp
    services.AddLocalization(typeof(ValidationError).Assembly);
@@ -72,7 +86,7 @@ Bogoware.Localization ha poche dipendenze:
    - `ILocalizationRegistry`, caricato dalle risorse JSON incorporate nell'assembly indicato
    - `ILocalizationFormatter`, il servizio principale di formattazione
 
-4. **Usa il formatter**
+4. **Usare il formatter**
 
    ```csharp
    public class MyService(ILocalizationFormatter formatter)

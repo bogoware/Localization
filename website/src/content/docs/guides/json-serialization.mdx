@@ -1,6 +1,6 @@
 ---
 title: JSON Serialization
-description: Automatically localize ILocalizable properties during JSON serialization with three configurable modes
+description: Turn the ILocalizable properties of a DTO into localized strings when it is serialized to JSON, in one of three modes.
 sidebar:
   order: 3
 ---
@@ -79,7 +79,7 @@ The `mode` parameter controls which properties get localized:
     ```
   </TabItem>
   <TabItem label="Exhaustive">
-    Attempts localization on every property. Falls back to default serialization for types without a registered provider. Primitive types (int, string, etc.) are never localized.
+    Attempts localization on every property. A value without a registered provider is written as the string that its `ToString()` returns, not as an object. Primitive types (int, string, etc.) are never localized.
 
     ```csharp
     options.AddLocalization(formatter, LocalizationSerializationMode.Exhaustive);
@@ -181,7 +181,8 @@ See the [ASP.NET Core Integration](/Localization/guides/aspnetcore-integration/)
 
 ## Important Notes
 
-- Serialization is **write-only** — deserializing a localized JSON back into the original DTO will throw `NotSupportedException`, since the localized string cannot be reversed into a typed object.
+- Serialization is **write-only** — deserializing a localized JSON back into the original DTO will throw a `LocalizationSerializationException`, since the localized string cannot be reversed into a typed object.
+- With the default options, `JsonSerializer` escapes the apostrophes of a sentence as `\u0027`; the JSON is equivalent. The responses of ASP.NET Core are not affected.
 - Null `ILocalizable` properties serialize as JSON `null`.
 - See [localizable types](/Localization/concepts/localizable-types/) for how to define types that participate in localization, and the [provider chain](/Localization/concepts/provider-chain/) for the full resolution order.
 

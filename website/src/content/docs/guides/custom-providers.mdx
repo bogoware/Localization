@@ -16,9 +16,9 @@ Implement directly on your localizable type for full control:
 ```csharp
 public class DynamicError : ILocalizable, ILocalizationProvider
 {
-    public string Code { get; init; }
+    public required string Code { get; init; }
 
-    public string Localize(CultureInfo culture)
+    public string Localize(CultureInfo? culture = null)
     {
         // Load from database, remote service, etc.
         return LoadFromDatabase(Code, culture);
@@ -26,7 +26,7 @@ public class DynamicError : ILocalizable, ILocalizationProvider
 }
 ```
 
-This is the highest priority in the resolution chain — it bypasses the registry entirely.
+This is the highest priority in the resolution chain — it bypasses the registry entirely, and its answer is final.
 
 ## ILocalizationProvider&lt;T&gt; (DI Provider)
 
@@ -42,15 +42,15 @@ public class RichOrderErrorProvider : ILocalizationProvider<OrderError>
         _orders = orders;
     }
 
-    public string? Localize(OrderError instance, CultureInfo culture)
+    public string Localize(OrderError value, CultureInfo? culture = null)
     {
-        var order = _orders.Find(instance.OrderId);
-        if (order is null) return null; // Fall through to next provider
+        var order = _orders.Find(value.OrderId);
+        if (order is null) return null!; // Fall through to the registry
 
-        return culture.Name switch
+        return culture?.Name switch
         {
-            "it-IT" => $"Ordine #{order.Number} fallito: {instance.Reason}",
-            _ => $"Order #{order.Number} failed: {instance.Reason}"
+            "it-IT" => $"Ordine #{order.Number} fallito: {value.Reason}",
+            _ => $"Order #{order.Number} failed: {value.Reason}"
         };
     }
 }
@@ -63,7 +63,7 @@ services.AddSingleton<ILocalizationProvider<OrderError>, RichOrderErrorProvider>
 ```
 
 <Aside type="tip" title="Fallthrough behavior">
-Return `null` from a DI provider to let the resolution chain continue to the registry or fallback.
+Return `null` from a DI provider to let the resolution chain continue to the registry or fallback. The return type of the interface is not nullable, hence the `null!`.
 </Aside>
 
 ## When to Use Custom Providers
@@ -73,7 +73,7 @@ Return `null` from a DI provider to let the resolution chain continue to the reg
 | Static, template-based strings | JSON templates |
 | Dynamic content (database, API) | `ILocalizationProvider` |
 | Type-specific logic with DI dependencies | `ILocalizationProvider<T>` |
-| Generic types (e.g. `Result<T>`) | `ILocalizationProvider` or `ILocalizationProvider<T>` |
+| Generic types (e.g. `Page<T>`) | `ILocalizationProvider` or `ILocalizationProvider<T>` |
 | Testing | `InMemoryLocalizationRegistry` |
 
 ## Related

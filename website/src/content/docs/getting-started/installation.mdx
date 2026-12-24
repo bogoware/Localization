@@ -1,12 +1,12 @@
 ---
 title: Installing Bogoware.Localization
-description: Install and configure Bogoware.Localization for .NET 8 or .NET 10 projects
+description: Install Bogoware.Localization from NuGet and set it up in a .NET 8 or .NET 10 project, with JSON templates and dependency injection.
 sidebar:
   label: Installation
   order: 1
 ---
 
-import { Tabs, TabItem, Steps, LinkCard } from '@astrojs/starlight/components';
+import { Tabs, TabItem, Steps, Aside, LinkCard } from '@astrojs/starlight/components';
 
 ## Requirements
 
@@ -45,21 +45,35 @@ Bogoware.Localization has minimal dependencies:
    ```csharp
    using Bogoware.Localization;
 
-   public class ValidationError(string fieldName, string message) : ILocalizable
+   namespace MyApp.Errors;
+
+   public class ValidationError(string fieldName, string reason) : ILocalizable
    {
        public string FieldName { get; } = fieldName;
-       public string Message { get; } = message;
+       public string Reason { get; } = reason;
    }
    ```
 
+   <Aside type="note">
+   A property named `Message` is never used as a placeholder: choose another name for it.
+   </Aside>
+
 2. **Add JSON template files**
 
-   Create JSON files with your localized templates as embedded resources:
+   The key is the full name of the type, and the placeholders are its properties:
 
-   ```json
+   ```json title="Resources/localized-messages.json"
    {
-     "MyApp.Errors.ValidationError": "Field '{FieldName}': {Message}"
+     "MyApp.Errors.ValidationError": "Field '{FieldName}': {Reason}"
    }
+   ```
+
+   Embed the files in the assembly:
+
+   ```xml title="MyApp.csproj"
+   <ItemGroup>
+     <EmbeddedResource Include="Resources\**\*.json" WithCulture="false" />
+   </ItemGroup>
    ```
 
 3. **Register with DI**

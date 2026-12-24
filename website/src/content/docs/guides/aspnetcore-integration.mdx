@@ -1,26 +1,31 @@
 ---
 title: ASP.NET Core Integration
-description: Wire Bogoware.Localization into the ASP.NET Core pipeline with per-request culture and automatic JSON localization
+description: Localize the JSON responses of an ASP.NET Core application in the language of each request, ProblemDetails included.
 sidebar:
   order: 4
 ---
 
 import { Aside, Steps, LinkCard } from '@astrojs/starlight/components';
 
-The `Bogoware.Localization.AspNetCore` package wires localization into the ASP.NET Core pipeline transparently. JSON responses containing `ILocalizable` properties are automatically localized based on the request's culture, with zero per-request overhead.
+The `Bogoware.Localization.AspNetCore` package wires localization into the ASP.NET Core pipeline transparently. JSON responses containing `ILocalizable` properties are automatically localized based on the request's culture.
 
 ## Architecture
 
-```text
-Request -> [UseRequestLocalization] -> [Endpoint] -> [JsonSerializer with culture:null] -> Response
-                |                                           |
-    Sets CurrentUICulture from                  Reads CurrentUICulture at
-    Accept-Language/query/cookie                serialize time -> localized output
+```mermaid
+flowchart TD
+  accTitle: A request and its localized response
+  accDescr: The request localization middleware sets the current UI culture from the query string, the cookie or the Accept-Language header. The endpoint returns messages. The JSON serializer reads the culture and writes the sentences in the response.
+  request[request] --> culture["UseRequestLocalization<br/>sets CurrentUICulture"]
+  culture --> endpoint["endpoint<br/>returns messages"]
+  endpoint --> json["JSON serializer<br/>reads CurrentUICulture"]
+  json --> response[localized response]
+%% ink1: response
+%% ink2: culture json
 ```
 
-**Layer 1 (primary, zero-overhead):** `JsonSerializerOptions` is configured at startup with `culture: null`. All JSON serialization automatically localizes `ILocalizable` properties using `CultureInfo.CurrentUICulture` at serialize time.
+**Layer 1 (primary):** `JsonSerializerOptions` is configured at startup with `culture: null`. All JSON serialization automatically localizes `ILocalizable` properties using `CultureInfo.CurrentUICulture` at serialize time.
 
-**Layer 2 (opt-in):** Response-buffering middleware for edge cases where raw JSON is written outside the standard pipeline.
+**Layer 2 (opt-in):** A middleware that buffers the JSON responses and writes them again. Most applications do not need it: see [Response Buffering](#response-buffering-advanced).
 
 ## Installation
 
@@ -35,15 +40,29 @@ dotnet add package Bogoware.Localization.AspNetCore
 1. **Configure services and middleware**
 
    ```csharp
+   using System.Globalization;
    using Bogoware.Localization.AspNetCore;
 
    var builder = WebApplication.CreateBuilder(args);
 
-   builder.Services.AddBogowareLocalization(typeof(Program).Assembly);
+   builder.Services.AddBogowareLocalization(
+       registry: b => b.AddFromAssembly(typeof(Program).Assembly),
+       middleware: options =>
+       {
+           options.DefaultCulture = new CultureInfo("en-US");
+           options.SupportedCultures.AddRange([
+               new CultureInfo("en-US"),
+               new CultureInfo("it-IT"),
+           ]);
+       });
 
    var app = builder.Build();
    app.UseBogowareLocalization();
    ```
+
+   <Aside type="note">
+   A culture that is not in `SupportedCultures` is ignored, and the request gets `DefaultCulture`. The shorter `AddBogowareLocalization(typeof(Program).Assembly)` leaves the list empty.
+   </Aside>
 
 2. **Define endpoints with localizable responses**
 
@@ -63,7 +82,7 @@ dotnet add package Bogoware.Localization.AspNetCore
 
    # Italian
    curl -H "Accept-Language: it-IT" http://localhost:5000/api/orders/42
-   # -> {"id":42,"status":"L'ordine #42 e Shipped","total":42.99}
+   # -> {"id":42,"status":"L'ordine #42 è Shipped","total":42.99}
    ```
 
 </Steps>
@@ -178,8 +197,8 @@ curl -X POST -H "Accept-Language: it-IT" http://localhost:5000/api/orders
   "title": "Validation failed",
   "status": 400,
   "errors": [
-    "'CustomerName' e obbligatorio",
-    "'Email' non e un indirizzo email valido"
+    "'CustomerName' è obbligatorio",
+    "'Email' non è un indirizzo email valido"
   ]
 }
 ```
@@ -225,12 +244,13 @@ builder.Services.AddOpenTelemetry()
 
 | Operation Name | Tags |
 |---|---|
-| `bogoware.localization.culture_resolution` | `bogoware.localization.culture`, `bogoware.localization.culture_source` |
 | `bogoware.localization.response` | `bogoware.localization.path` |
+
+The activity is emitted by the response-buffering middleware, so it also needs `EnableResponseBuffering`.
 
 ## Response Buffering (Advanced)
 
-For edge cases where raw JSON is written outside the standard pipeline, enable Layer 2:
+Layer 2 buffers each JSON response, parses it and writes it again. The messages are already JSON by then: one that an endpoint has written as an object stays an object. Localization is the work of Layer 1.
 
 ```csharp
 options.EnableResponseBuffering = true;
@@ -248,6 +268,7 @@ Response buffering adds per-request overhead (read, parse, re-serialize). Most a
 using System.Globalization;
 using Bogoware.Localization;
 using Bogoware.Localization.AspNetCore;
+using MyApp;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -273,9 +294,11 @@ app.MapGet("/api/orders/{id:int}", (int id) =>
 app.Run();
 
 // Models
-namespace MyApp;
-public record OrderStatus(int OrderNumber, string Status) : ILocalizable;
-public record OrderResponse(int Id, OrderStatus Status, decimal Total);
+namespace MyApp
+{
+    public record OrderStatus(int OrderNumber, string Status) : ILocalizable;
+    public record OrderResponse(int Id, OrderStatus Status, decimal Total);
+}
 ```
 
 ### Embedded Resources
@@ -290,7 +313,7 @@ public record OrderResponse(int Id, OrderStatus Status, decimal Total);
 `Resources/localized-messages.it.json`:
 ```json
 {
-  "MyApp.OrderStatus": "L'ordine #{OrderNumber} e {Status}"
+  "MyApp.OrderStatus": "L'ordine #{OrderNumber} è {Status}"
 }
 ```
 

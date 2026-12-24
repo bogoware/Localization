@@ -72,6 +72,10 @@ The fallback itself also recurses — if a fallback property is `ILocalizable`, 
 Culture is propagated through the entire nesting chain. A single `Format(error, culture)` call ensures every nested `ILocalizable` is formatted with the same culture.
 </Aside>
 
+## Circular References
+
+A message that contains itself, directly or through other messages, throws a `LocalizationFormattingException`. The check compares instances: the same instance used twice in one message throws too, so give each property an instance of its own.
+
 ## Related
 
 <LinkCard title="Provider Chain" description="The four-step resolution order applied at each nesting level" href="/Localization/concepts/provider-chain/" />

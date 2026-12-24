@@ -63,10 +63,12 @@ The `InMemoryLocalizationRegistry` is a simple dictionary-backed registry, usefu
 
 ```csharp
 var registry = new InMemoryLocalizationRegistryBuilder()
-    .AddTemplate("en-US", "MyApp.Errors.RequiredFieldError", "'{FieldName}' is required")
-    .AddTemplate("it-IT", "MyApp.Errors.RequiredFieldError", "'{FieldName}' è obbligatorio")
+    .Add<RequiredFieldError>("'{FieldName}' is required")
+    .Add<InvalidEmailError>("'{Email}' is not a valid email address")
     .Build();
 ```
+
+It holds one template for each type and returns it for every culture.
 
 ## Related
 
