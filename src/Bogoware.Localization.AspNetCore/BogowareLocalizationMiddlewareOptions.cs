@@ -35,14 +35,16 @@ public sealed class BogowareLocalizationMiddlewareOptions
 
     /// <summary>
     /// When <see langword="true"/>, enables OpenTelemetry-compatible diagnostics
-    /// via <see cref="System.Diagnostics.ActivitySource"/>.
+    /// via <see cref="System.Diagnostics.ActivitySource"/>: one activity for the culture of each request and,
+    /// with <see cref="EnableResponseBuffering"/>, one for each buffered response.
     /// Defaults to <see langword="false"/>.
     /// </summary>
     public bool EnableDiagnostics { get; set; }
 
     /// <summary>
     /// When <see langword="true"/>, enables the response-buffering middleware (Layer 2)
-    /// that intercepts raw JSON writes for localization.
+    /// that buffers each JSON response, parses it and writes it again. It works on JSON already written, so it
+    /// does not localize a message that an endpoint has written as an object.
     /// Defaults to <see langword="false"/>. Most applications do not need this.
     /// </summary>
     public bool EnableResponseBuffering { get; set; }

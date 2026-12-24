@@ -1,5 +1,7 @@
+using Bogoware.Localization.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Localization;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Options;
@@ -129,15 +131,34 @@ public static class BogowareLocalizationExtensions
         // Shared culture resolution middleware (framework's own)
         app.UseRequestLocalization();
 
-        // Layer 2: opt-in response buffering
         var options = app.ApplicationServices
             .GetRequiredService<IOptions<BogowareLocalizationMiddlewareOptions>>().Value;
 
+        if (options.EnableDiagnostics)
+        {
+            app.Use((context, next) =>
+            {
+                TraceCultureResolution(context);
+                return next(context);
+            });
+        }
+
+        // Layer 2: opt-in response buffering
         if (options.EnableResponseBuffering)
         {
             app.UseMiddleware<BogowareLocalizationMiddleware>();
         }
 
         return app;
+    }
+
+    /// <summary>
+    /// Records the culture of the request and the provider that determined it, in an activity that ends at once.
+    /// </summary>
+    private static void TraceCultureResolution(HttpContext context)
+    {
+        var feature = context.Features.Get<IRequestCultureFeature>();
+        using var activity = BogowareLocalizationActivitySource.StartCultureResolution(
+            feature?.RequestCulture.UICulture.Name, feature?.Provider?.GetType().Name);
     }
 }
