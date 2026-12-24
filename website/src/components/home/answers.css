@@ -1,17 +1,19 @@
 /* Who answers: a flight of stairs. Its measures are those of stairs.ts, sixteen units to a rem. */
 .answers { background: var(--wall-2); color: var(--chalk); padding-block: clamp(4rem, 9vw, 8rem); overflow: clip; }
 .answers__try { max-width: 40rem; margin-bottom: var(--s-4); }
-.stairs { --rise: 9.25rem; --tread: 1.125rem; position: relative; }
+.stairs { --rise: 13.5rem; --tread: .75rem; position: relative; }
 .stairs__line { position: absolute; left: 0; top: 0; }
 .stairs__line svg { overflow: visible; width: calc(6 * var(--tread)); height: calc(6 * var(--rise)); max-width: none; }
-.stairs__wide { display: none; }
+.stairs__line svg { display: none; }
+.stairs__line .stairs__small { display: block; }
 .answers .st { fill: var(--wall-2); }
 .answers .dot { stroke: var(--wall-2); }
 
 .step { position: relative; height: var(--rise); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: end; align-items: center; gap: .35rem .5rem; padding: 0 0 1.5rem calc(var(--i) * var(--tread) + 2.2rem); }
 .step__name { font-weight: 500; line-height: 1.25; }
-.step__where { font-size: var(--fs-fine); line-height: 1.35; color: var(--chalk-2); overflow-wrap: anywhere; }
-.step__says { grid-column: 1 / -1; font: 400 1.15rem/1.15 var(--font-display); letter-spacing: -0.02em; color: var(--chalk-2); overflow-wrap: anywhere; transition: color var(--t-state); }
+.step__where { font-size: var(--fs-fine); line-height: 1.35; color: var(--chalk-2); grid-column: 1 / -1; }
+.step__who { display: contents; }
+.step__says { grid-column: 1 / -1; font: 400 1.15rem/1.15 var(--font-display); letter-spacing: -0.02em; color: var(--chalk-2); transition: color var(--t-state); }
 .step.is-off .step__says { color: color-mix(in oklab, var(--chalk) 52%, var(--wall-2)); }
 .step.is-answer .step__says { color: var(--chalk); }
 
@@ -23,13 +25,28 @@
 .switch[aria-checked="true"] span { transform: translateX(1.3rem); background: var(--wall-2); }
 html:not(.js) .switch { visibility: hidden; }
 
-@media (min-width: 1100px) {
-  .stairs { --rise: 6rem; --tread: 4rem; margin-top: calc(-1 * var(--s-5)); }
-  .stairs__wide { display: block; }
-  .stairs__tall { display: none; }
-  .step { grid-template-columns: minmax(0, 1fr) 36rem auto; column-gap: 1rem; align-items: end; padding: 0 0 1.55rem calc(var(--i) * var(--tread) + 1.9rem); }
-  .step:not(:has(.switch)) { grid-template-columns: minmax(0, 1fr) 36rem 3.1rem; }
+@container home (min-width: 23rem) {
+  .stairs { --rise: 9.25rem; --tread: 1.125rem; }
+  .stairs__line .stairs__tall { display: block; }
+  .stairs__line .stairs__small { display: none; }
+}
+
+/* The sentences beside the names, in a column that leaves the deepest step the room for its name. */
+@container home (min-width: 68.75rem) {
+  .stairs { --rise: 6rem; --tread: 2.25rem; --says: 26.5rem; margin-top: calc(-1 * var(--s-5)); }
+  .stairs__line .stairs__mid { display: block; }
+  .stairs__line .stairs__tall { display: none; }
+  .step { grid-template-columns: minmax(max-content, 1fr) var(--says) 3.1rem; column-gap: 1rem; align-items: end; padding: 0 0 1.55rem calc(var(--i) * var(--tread) + 1.9rem); }
+  .step__who { display: block; white-space: nowrap; }
+  .step__says { grid-column: 2; grid-row: 1; font-size: 1.3rem; line-height: 1.1; }
   .switch { grid-column: 3; }
-  .step__says { grid-column: 2; grid-row: 1; font-size: 1.65rem; line-height: 1.1; }
-  .step__where { overflow-wrap: normal; }
+}
+@container home (min-width: 78rem) {
+  .stairs { --says: 36rem; }
+  .step__says { font-size: 1.65rem; }
+}
+@container home (min-width: 87rem) {
+  .stairs { --tread: 4rem; }
+  .stairs__line .stairs__wide { display: block; }
+  .stairs__line .stairs__mid { display: none; }
 }

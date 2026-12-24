@@ -3,7 +3,7 @@
 import { route, type Point } from '@mrbogomips/components/line/drawing';
 
 export interface Stairs {
-  readonly name: 'wide' | 'tall';
+  readonly name: 'wide' | 'mid' | 'tall' | 'small';
   /** The height and the depth of a step. */
   readonly rise: number;
   readonly tread: number;
@@ -13,7 +13,9 @@ export interface Stairs {
 
 export const STAIRS: readonly Stairs[] = [
   { name: 'wide', rise: 96, tread: 64, radius: 22, weight: 8 },
+  { name: 'mid', rise: 96, tread: 36, radius: 18, weight: 8 },
   { name: 'tall', rise: 148, tread: 18, radius: 8, weight: 6 },
+  { name: 'small', rise: 216, tread: 12, radius: 6, weight: 6 },
 ];
 
 const FAR = 2600;

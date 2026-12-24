@@ -2,6 +2,7 @@
 // Who answers: the four places a sentence can come from, the registry's three cultures among them, as one flight of stairs.
 // The reader switches the steps on and off, and the line goes out from the first that has something to say.
 import { GHOST, path, stop } from '@mrbogomips/components/line/drawing';
+import Breakable from './Breakable.astro';
 import { STEPS, type Lang } from './messages';
 import { ringOf, STAIRS, wayTo } from './stairs';
 import { HOME } from './text';
@@ -36,9 +37,9 @@ const drawings = STAIRS.map((stairs) => {
           <li class:list={['step', i === answering && 'is-answer', !on && 'is-off']} style={`--i:${i}`} data-step>
             <div class="step__who">
               <p class="step__name" id={`step-${i}`}>{t.steps[i]}</p>
-              <p class="step__where">{where ? <code translate="no">{where}</code> : t.always}</p>
+              <p class="step__where">{where ? <code translate="no"><Breakable text={where} /></code> : t.always}</p>
             </div>
-            <p class="step__says" lang={lang} translate="no">{answer}</p>
+            <p class="step__says" lang={lang} translate="no"><Breakable text={answer} /></p>
             {i < last && <button class="switch" type="button" role="switch" aria-checked={String(on)} aria-labelledby={`step-${i}`} data-switch={i}><span></span></button>}
           </li>
         ))}
